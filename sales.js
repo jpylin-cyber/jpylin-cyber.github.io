@@ -18,6 +18,7 @@
     cr: { name: '캐리어 에어로', commercial: '캐리어 상업용' }
   };
 
+  /* FEAT 순서는 카드 칩 순서와 기능 필터의 기준입니다. 카드에는 m.f에 있는 기능만 나옵니다. */
   var FEAT = [
     { key: 'windfree', label: '무풍(간접바람)' },
     { key: 'uv', label: 'UV살균' },
@@ -74,13 +75,17 @@
     }
   };
 
-  /* b: 브랜드, t: 기기, py: 평형, grade: 에너지등급, purpose: heat/cool */
+  /* b: 브랜드, t: 기기, py: 평형, grade: 에너지등급, purpose: heat/cool
+     f: 그 모델에 실제로 들어 있는 기능 키만 적습니다.
+        근거는 「에어컨_모델별_스펙」 주요기능 열(2026-12-09 확인)과 제조사 단가표·카탈로그이며,
+        사양에 없는 기능은 비워 둡니다. 카드에는 여기 적힌 기능만 표시됩니다.
+        (예: 캐리어 벽걸이 DARB 계열은 자동건조·자기진단만 → 'dry'만, 시스템 4Way는 표시 기능 없음) */
   var MODELS = [
     /* ---------------- LG 휘센 · 벽걸이 냉방 */
     { b: 'lg', t: 'wall', py: 6, code: 'SQ06EZ1WBS', cap: '2.3kW', grade: '5등급', purpose: 'cool', f: [] },
     { b: 'lg', t: 'wall', py: 6, code: 'SQ06GJ1WFS', cap: '2.3kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai'] },
     { b: 'lg', t: 'wall', py: 7, code: 'SQ07GS9EES', cap: '2.8kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai'] },
-    { b: 'lg', t: 'wall', py: 7, code: 'SQ07GJ3WES', cap: '2.8kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai', 'uv'] },
+    { b: 'lg', t: 'wall', py: 7, code: 'SQ07GJ3WES', cap: '2.8kW', grade: '1등급', purpose: 'cool', f: ['uv', 'dry'] },
     { b: 'lg', t: 'wall', py: 9, code: 'SQ09GJ1WAS', cap: '3.6kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
     { b: 'lg', t: 'wall', py: 10, code: 'SQ10GJ1WAS', cap: '10평형', grade: '3등급', purpose: 'cool', f: ['dry'] },
     { b: 'lg', t: 'wall', py: 11, code: 'SQ11GK1WES', cap: '4.2kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai'] },
@@ -98,8 +103,8 @@
     { b: 'lg', t: 'stand', py: 18, code: 'FQ18GU2EA1', sub: '뷰2 공기청정', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['air', 'dry'] },
     { b: 'lg', t: 'stand', py: 18, code: 'FQ18GW1HN1', sub: '스윙', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
     { b: 'lg', t: 'stand', py: 18, code: 'FQ18GC1EA1', sub: '보급형', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
-    { b: 'lg', t: 'stand', py: 18, code: 'FQ18FV3EE1', cap: '7.2kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
-    { b: 'lg', t: 'stand', py: 22, code: 'FQ22GV3EA1', cap: '8.2kW', grade: '2등급', purpose: 'cool', f: ['uv', 'dry'] },
+    { b: 'lg', t: 'stand', py: 18, code: 'FQ18FV3EE1', cap: '7.2kW', grade: '1등급', purpose: 'cool', f: ['dry'] },
+    { b: 'lg', t: 'stand', py: 22, code: 'FQ22GV3EA1', cap: '8.2kW', grade: '2등급', purpose: 'cool', f: ['uv'] },
     { b: 'lg', t: 'stand', py: 16, code: 'FW16FC1EA1', sub: '냉난방', cap: '16평형', grade: '4등급', purpose: 'heat', f: ['dry'] },
     { b: 'lg', t: 'stand', py: 18, code: 'FW18EV3EA1', sub: '냉난방', cap: '18평형', grade: '3등급', purpose: 'heat', f: ['dry'] },
     /* ---------------- LG 휘센 · 2in1 멀티 */
@@ -107,8 +112,8 @@
     { b: 'lg', t: 'multi', py: 18, code: 'FQ18GU2EA2', sub: '뷰2 공기청정 18+6', cap: '18+6평', grade: '3등급', purpose: 'cool', f: ['air', 'dry'] },
     { b: 'lg', t: 'multi', py: 18, code: 'FQ18GU1EA2', sub: '뷰2 18+6', cap: '18+6평', grade: '3등급', purpose: 'cool', f: ['dry'] },
     /* ---------------- LG 휘센 · 시스템 */
-    { b: 'lg', t: 'system', py: 25, code: 'TW0902A2UR', sub: '4Way', cap: '9.0kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
-    { b: 'lg', t: 'system', py: 40, code: 'TW1452A9UR', sub: '4Way', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
+    { b: 'lg', t: 'system', py: 25, code: 'TW0902A2UR', sub: '4Way', cap: '9.0kW', grade: '1등급', purpose: 'heat', f: [] },
+    { b: 'lg', t: 'system', py: 40, code: 'TW1452A9UR', sub: '4Way', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: [] },
 
     /* ---------------- 삼성 · 벽걸이 냉방 */
     { b: 'ss', t: 'wall', py: 6, code: 'AR06D1150HZ', cap: '2.3kW', grade: '5등급', purpose: 'cool', f: [] },
@@ -149,26 +154,26 @@
     { b: 'ss', t: 'system', py: 13, code: 'AC052CS1DBC1SY', sub: '4Way', cap: '5.2kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
     { b: 'ss', t: 'system', py: 15, code: 'AC060CS1DBC1SY', sub: '4Way', cap: '6.0kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
     { b: 'ss', t: 'system', py: 18, code: 'AC072CS1DBC1SY', sub: '4Way', cap: '7.2kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
-    { b: 'ss', t: 'system', py: 40, code: 'AC145CS4FHH2SY', sub: '4Way 5마력', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
+    { b: 'ss', t: 'system', py: 40, code: 'AC145CS4FHH2SY', sub: '4Way 5마력', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: [] },
 
     /* ---------------- 캐리어 에어로 · 벽걸이 냉방 */
-    { b: 'cr', t: 'wall', py: 6, code: 'DARB-0061GAWSD', cap: '2.3kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
+    { b: 'cr', t: 'wall', py: 6, code: 'DARB-0061GAWSD', cap: '2.3kW', grade: '1등급', purpose: 'cool', f: ['dry'] },
     { b: 'cr', t: 'wall', py: 6, code: 'AARB-0062GDWSD', cap: '2.3kW', grade: '5등급', purpose: 'cool', f: ['dry'] },
-    { b: 'cr', t: 'wall', py: 8, code: 'DARB-0081GAWSD', cap: '3.2kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
-    { b: 'cr', t: 'wall', py: 10, code: 'DARB-0101GAWSD', cap: '4.0kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
+    { b: 'cr', t: 'wall', py: 8, code: 'DARB-0081GAWSD', cap: '3.2kW', grade: '1등급', purpose: 'cool', f: ['dry'] },
+    { b: 'cr', t: 'wall', py: 10, code: 'DARB-0101GAWSD', cap: '4.0kW', grade: '1등급', purpose: 'cool', f: ['dry'] },
     { b: 'cr', t: 'wall', py: 16, code: 'DARB-0162GDWSD', cap: '6.5kW', grade: '4등급', purpose: 'cool', f: ['dry'] },
     /* ---------------- 캐리어 에어로 · 벽걸이 냉난방 */
-    { b: 'cr', t: 'wall', py: 7, code: 'CSV-Q071ET', sub: '냉난방', cap: '2.3kW', grade: '—', purpose: 'heat', f: ['ai'] },
+    { b: 'cr', t: 'wall', py: 7, code: 'CSV-Q071ET', sub: '냉난방', cap: '2.3kW', grade: '—', purpose: 'heat', f: [] },
     /* ---------------- 캐리어 에어로 · 스탠드 */
-    { b: 'cr', t: 'stand', py: 16, code: 'EASB-0161RHAMD', cap: '6.5kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry', 'smart'] },
+    { b: 'cr', t: 'stand', py: 16, code: 'EASB-0161RHAMD', cap: '6.5kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart'] },
     { b: 'cr', t: 'stand', py: 18, code: 'EASB-0181RAAMD', cap: '7.2kW', grade: '—', purpose: 'cool', f: ['dry'] },
     { b: 'cr', t: 'stand', py: 18, code: 'EASB-0183XAWMD', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
     { b: 'cr', t: 'stand', py: 23, code: 'EASB-0231RAAMD', cap: '8.3kW', grade: '—', purpose: 'cool', f: ['dry'] },
     { b: 'cr', t: 'stand', py: 16, code: 'RSQC161AAWWSD', sub: '냉난방', cap: '16평형', grade: '—', purpose: 'heat', f: ['dry'] },
     /* ---------------- 캐리어 · 시스템 */
     { b: 'cr', t: 'system', py: 9, code: 'DACP-0091GAWSD', sub: '1Way', cap: '9평형', grade: '5등급', purpose: 'heat', f: [] },
-    { b: 'cr', t: 'system', py: 36, code: 'CTV-Q1303FX', sub: '4Way', cap: '13.0kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
-    { b: 'cr', t: 'system', py: 40, code: 'CTV-Q1453FX', sub: '4Way', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
+    { b: 'cr', t: 'system', py: 36, code: 'CTV-Q1303FX', sub: '4Way', cap: '13.0kW', grade: '1등급', purpose: 'heat', f: [] },
+    { b: 'cr', t: 'system', py: 40, code: 'CTV-Q1453FX', sub: '4Way', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: [] },
     { b: 'cr', t: 'system', py: 40, code: 'DATQ-1451GAWSX', sub: '4Way', cap: '14.5kW', grade: '5등급', purpose: 'heat', f: [] },
 
     /* ---------------- 중대형 스탠드 (상업용) */
@@ -372,15 +377,15 @@
     return { list: rank(pool), energyMiss: energyMiss };
   }
 
+  /* 카드에는 그 모델(m.f)에 실제로 들어 있는 기능만 그립니다.
+     없는 기능은 회색 칩으로도 남기지 않습니다 — 고객이 '이 모델 기능'으로 오해하기 때문입니다.
+     m.f가 비어 있으면 칩 영역 자체를 그리지 않습니다(빈 여백도 남기지 않음). */
   function featChips(m) {
-    return FEAT.map(function (f) {
-      var has = m.f.indexOf(f.key) > -1;
-      var req = state.feats.indexOf(f.key) > -1;
-      var cls = 'feat';
-      if (req && has) cls += ' feat--req';
-      else if (has) cls += ' feat--on';
-      return '<span class="' + cls + '">' + f.label + '</span>';
-    }).join('');
+    return FEAT.filter(function (f) { return m.f.indexOf(f.key) > -1; })
+      .map(function (f) {
+        var req = state.feats.indexOf(f.key) > -1;
+        return '<span class="feat' + (req ? ' feat--req' : '') + '">' + f.label + '</span>';
+      }).join('');
   }
 
   function brandCard(brand, c) {
@@ -406,6 +411,7 @@
     var specs = '<span>' + best.cap + '</span><span>' + (best.grade === '—' ? '등급 미표기' : best.grade) + '</span>';
     if (c.energyMiss && state.energy === 'grade1') specs += '<span>1등급은 상담</span>';
 
+    var chips = featChips(best);
     var pr = priceOf(best);
     var priceHtml = pr
       ? '<p class="pcard__price pcard__price--won">' + won(pr.mat + pr.fee) + '원<small>기본 설치비 포함 · 배관 ' + pr.pipe + ' 기준</small></p>'
@@ -415,7 +421,7 @@
       + '<div class="pcard__brand"><strong>' + brandName + '</strong>' + badge + '</div>'
       + '<div class="pcard__code">' + best.code + (best.sub ? '<small>' + best.sub + '</small>' : '') + '</div>'
       + '<div class="pcard__specs">' + specs + '</div>'
-      + '<div class="feats">' + featChips(best) + '</div>'
+      + (chips ? '<div class="feats">' + chips + '</div>' : '')
       + priceHtml
       + (alts.length ? '<p class="pcard__alt">같은 조건 다른 모델: ' + alts.join(' · ') + '</p>' : '')
       + '<button type="button" class="btn btn--navy btn--sm btn--block" data-inquiry data-model="' + brand + '|' + best.code + '">이 모델 상담</button>'

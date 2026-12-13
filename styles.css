@@ -401,10 +401,10 @@ input, select, textarea { font-family: inherit; }
 }
 .feats { display: flex; flex-wrap: wrap; gap: 5px; }
 .feat {
-  font-size: .82rem; font-weight: 700; color: #7b8ba3;
-  border: 1px dashed #d8e1ef; border-radius: 8px; padding: 3px 8px;
+  font-size: .82rem; font-weight: 700; color: var(--navy);
+  border: 1px solid var(--navy-100); background: #f6faff;
+  border-radius: 8px; padding: 3px 8px;
 }
-.feat--on { color: var(--navy); border: 1px solid var(--navy-100); background: #f6faff; }
 .feat--req { color: #fff; background: var(--red); border-color: var(--red); }
 .pcard__price { font-size: 1rem; font-weight: 800; color: var(--red); }
 .pcard__price--won { font-size: 1.2rem; letter-spacing: -.02em; }
