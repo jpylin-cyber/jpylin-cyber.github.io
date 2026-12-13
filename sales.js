@@ -187,6 +187,8 @@
        스탠드 기본 150,000 / 배관 6+15 180,000
        2in1 기본 250,000 / 스탠드 배관 6+15 280,000
      · 두 단가표에 없는 모델(중대형·시스템·캐리어·일부 보급/구형)은 가격 없이 상담 안내
+     · 6평 벽걸이 냉방 최저가 2종(삼성 AR06D1150HZ 550,000 / LG SQ06EZ1WBS 580,000)은
+       단가표 계산가에 대표님이 정한 최저 판매가를 반영한 금액입니다.
      ========================================================================== */
   var FEE = {
     wallSmall: 120000, wallLarge: 150000,
@@ -210,7 +212,8 @@
      가격을 바꿀 때는 해당 모델의 숫자만 고치면 됩니다. */
   var PRICES = {
     /* LG 휘센 · 벽걸이 */
-    'lg|SQ06EZ1WBS': { mat: 435000, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    /* 6평 최저가 58만 원(대표님 지정): 단가표 매입가 435,000 + 25,000 = 460,000 → 580,000 */
+    'lg|SQ06EZ1WBS': { mat: 460000, fee: FEE.wallSmall, pipe: '6/9 5m' },
     'lg|SQ09GJ1WAS': { mat: 805100, fee: FEE.wallSmall, pipe: '6/9 5m' },
     'lg|SQ11GK1WES': { mat: 1070800, fee: FEE.wallLarge, pipe: '6/12 5m' },
     'lg|SQ13GK1WAS': { mat: 1124700, fee: FEE.wallLarge, pipe: '6/15 5m' },
@@ -238,7 +241,8 @@
     'lg|FQ18GU2EA2': { mat: 2305200, fee: FEE.multi, pipe: '6/9 7m' },
     'lg|FQ18GU1EA2': { mat: 2176200, fee: FEE.multi, pipe: '6/9 7m' },
     /* 삼성 · 벽걸이 */
-    'ss|AR06D1150HZ': { mat: 370000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
+    /* 6평 최저가 55만 원(대표님 지정): 단가표 판매가 370,000 + 20,000 + 배관 자재 40,000 = 430,000 → 550,000 */
+    'ss|AR06D1150HZ': { mat: 390000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
     'ss|AR60F07D12W': { mat: 590000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
     'ss|AR60F09D11W': { mat: 760000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
     'ss|AR60F11D11W': { mat: 780000 + MAT_ADD['6/12 5m'], fee: FEE.wallLarge, pipe: '6/12 5m' },
