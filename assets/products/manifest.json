@@ -1,0 +1,1612 @@
+{
+  "generated": "2026-12-13",
+  "assetDir": "assets/products",
+  "usage": "sales.js 각 카드에 b|code 키로 연결. match=exact는 해당 모델(또는 판매 접미사만 다른 동일 SKU) 공식 이미지, series는 동일 외관 계열 대표 이미지.",
+  "total": 80,
+  "counts": {
+    "exact": 70,
+    "series": 10
+  },
+  "items": [
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 6,
+      "code": "SQ06EZ1WBS",
+      "key": "lg|SQ06EZ1WBS",
+      "image": "assets/products/SQ06EZ1WBS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq06ez1wbs",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 9003,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq06ez1wbs"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 6,
+      "code": "SQ06GJ1WFS",
+      "key": "lg|SQ06GJ1WFS",
+      "image": "assets/products/SQ06GJ1WFS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq06gj1wfs",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 9264,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq06gj1wfs"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 7,
+      "code": "SQ07GS9EES",
+      "key": "lg|SQ07GS9EES",
+      "image": "assets/products/SQ07GS9EES.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq07gs9ees-akor",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 8435,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq07gs9ees-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 7,
+      "code": "SQ07GJ3WES",
+      "key": "lg|SQ07GJ3WES",
+      "image": "assets/products/SQ07GJ3WES.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq07gj3wes-akor",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 9834,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq07gj3wes-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 9,
+      "code": "SQ09GJ1WAS",
+      "key": "lg|SQ09GJ1WAS",
+      "image": "assets/products/SQ09GJ1WAS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq09gj1was-akor",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 6159,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq09gj1was-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 10,
+      "code": "SQ10GJ1WAS",
+      "key": "lg|SQ10GJ1WAS",
+      "image": "assets/products/SQ10GJ1WAS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq10gj1was",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 9264,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq10gj1was"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 11,
+      "code": "SQ11GK1WES",
+      "key": "lg|SQ11GK1WES",
+      "image": "assets/products/SQ11GK1WES.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq11gk1wes-akor",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 5970,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq11gk1wes-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 13,
+      "code": "SQ13GK1WAS",
+      "key": "lg|SQ13GK1WAS",
+      "image": "assets/products/SQ13GK1WAS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq13gk1was-akor",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 5970,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq13gk1was-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 16,
+      "code": "SQ16GK1WAS",
+      "key": "lg|SQ16GK1WAS",
+      "image": "assets/products/SQ16GK1WAS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sq16gk1was-akor",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 5970,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sq16gk1was-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 7,
+      "code": "SW07GJ1WAS",
+      "key": "lg|SW07GJ1WAS",
+      "image": "assets/products/SW07GJ1WAS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sw07gj1was-akor",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 6159,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sw07gj1was-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 7,
+      "code": "SW07GK1WES",
+      "key": "lg|SW07GK1WES",
+      "image": "assets/products/SW07GK1WES.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sw07gk1wes-akor",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 7229,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sw07gk1wes-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 9,
+      "code": "SW09GK1WAS",
+      "key": "lg|SW09GK1WAS",
+      "image": "assets/products/SW09GK1WAS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sw09gk1was-akor",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 5970,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sw09gk1was-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 11,
+      "code": "SW11GK1WAS",
+      "key": "lg|SW11GK1WAS",
+      "image": "assets/products/SW11GK1WAS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sw11gk1was-akor",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 5970,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sw11gk1was-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 9,
+      "code": "SW09FS1EES",
+      "key": "lg|SW09FS1EES",
+      "image": "assets/products/SW09FS1EES.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sw09fs1ees-akor",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 9891,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sw09fs1ees-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 13,
+      "code": "SW13GK1WAS",
+      "key": "lg|SW13GK1WAS",
+      "image": "assets/products/SW13GK1WAS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sw13gk1was-akor",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 5970,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sw13gk1was-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "wall",
+      "py": 16,
+      "code": "SW16FK1WBS",
+      "key": "lg|SW16FK1WBS",
+      "image": "assets/products/SW16FK1WBS.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/sw16fk1wbs-akor",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 7229,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/sw16fk1wbs-akor"
+    },
+    {
+      "brand": "lg",
+      "type": "stand",
+      "py": 18,
+      "code": "FQ18GU2EA1",
+      "key": "lg|FQ18GU2EA1",
+      "image": "assets/products/FQ18GU2EA1.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fq18gu2ea1",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 6270,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fq18gu2ea1"
+    },
+    {
+      "brand": "lg",
+      "type": "stand",
+      "py": 18,
+      "code": "FQ18GW1HN1",
+      "key": "lg|FQ18GW1HN1",
+      "image": "assets/products/FQ18GW1HN1.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fq18gw1hn1",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 10769,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fq18gw1hn1"
+    },
+    {
+      "brand": "lg",
+      "type": "stand",
+      "py": 18,
+      "code": "FQ18GC1EA1",
+      "key": "lg|FQ18GC1EA1",
+      "image": "assets/products/FQ18GC1EA1.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fq18gc1ea1",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 7716,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fq18gc1ea1"
+    },
+    {
+      "brand": "lg",
+      "type": "stand",
+      "py": 18,
+      "code": "FQ18FV3EE1",
+      "key": "lg|FQ18FV3EE1",
+      "image": "assets/products/FQ18FV3EE1.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fq18fv3ee1",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 6658,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fq18fv3ee1"
+    },
+    {
+      "brand": "lg",
+      "type": "stand",
+      "py": 22,
+      "code": "FQ22GV3EA1",
+      "key": "lg|FQ22GV3EA1",
+      "image": "assets/products/FQ22GV3EA1.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fq22gv3ea1",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 6967,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fq22gv3ea1"
+    },
+    {
+      "brand": "lg",
+      "type": "stand",
+      "py": 16,
+      "code": "FW16FC1EA1",
+      "key": "lg|FW16FC1EA1",
+      "image": "assets/products/FW16FC1EA1.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fw16fc1ea1",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 7710,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fw16fc1ea1"
+    },
+    {
+      "brand": "lg",
+      "type": "stand",
+      "py": 18,
+      "code": "FW18EV3EA1",
+      "key": "lg|FW18EV3EA1",
+      "image": "assets/products/FW18EV3EA1.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fw18ev3ea1",
+      "note": "LG 공식 카탈로그 카드 이미지(450px, 갤러리 원본 없음)",
+      "size": [
+        450,
+        450
+      ],
+      "bytes": 4239,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fw18ev3ea1"
+    },
+    {
+      "brand": "lg",
+      "type": "multi",
+      "py": 18,
+      "code": "FQ18GW1HN2",
+      "key": "lg|FQ18GW1HN2",
+      "image": "assets/products/FQ18GW1HN2.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fq18gw1hn2",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 12468,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fq18gw1hn2"
+    },
+    {
+      "brand": "lg",
+      "type": "multi",
+      "py": 18,
+      "code": "FQ18GU2EA2",
+      "key": "lg|FQ18GU2EA2",
+      "image": "assets/products/FQ18GU2EA2.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fq18gu2ea2",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 8891,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fq18gu2ea2"
+    },
+    {
+      "brand": "lg",
+      "type": "multi",
+      "py": 18,
+      "code": "FQ18GU1EA2",
+      "key": "lg|FQ18GU1EA2",
+      "image": "assets/products/FQ18GU1EA2.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/air-conditioners/fq18gu1ea2",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 8891,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/air-conditioners/fq18gu1ea2"
+    },
+    {
+      "brand": "lg",
+      "type": "system",
+      "py": 25,
+      "code": "TW0902A2UR",
+      "key": "lg|TW0902A2UR",
+      "image": "assets/products/TW0902A2UR.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/system-air-conditioners/tw0902a2ur",
+      "note": "LG 공식 제품 페이지 갤러리 이미지(2000px 원본 축소)",
+      "size": [
+        600,
+        600
+      ],
+      "bytes": 32098,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/system-air-conditioners/tw0902a2ur"
+    },
+    {
+      "brand": "lg",
+      "type": "system",
+      "py": 40,
+      "code": "TW1452A9UR",
+      "key": "lg|TW1452A9UR",
+      "image": "assets/products/TW1452A9UR.jpg",
+      "match": "series",
+      "series_rep": "TW0902A2UR",
+      "source_type": "LG전자 공식",
+      "source": "https://www.lge.co.kr/system-air-conditioners/tw1452a9ur",
+      "note": "동일 4Way 카세트 계열 대표 이미지(TW0902A2UR). 개별 모델 갤러리 이미지 없음",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 36095,
+      "source_image": "",
+      "source_page": "https://www.lge.co.kr/system-air-conditioners/tw1452a9ur"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 6,
+      "code": "AR06D1150HZ",
+      "key": "ss|AR06D1150HZ",
+      "image": "assets/products/AR06D1150HZ.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar06d1150hzt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR06D1150HZT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5487,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar06d1150hzt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 7,
+      "code": "AR60F07D12W",
+      "key": "ss|AR60F07D12W",
+      "image": "assets/products/AR60F07D12W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f07d12wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F07D12WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 7223,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f07d12wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 9,
+      "code": "AR60F09D11W",
+      "key": "ss|AR60F09D11W",
+      "image": "assets/products/AR60F09D11W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f09d11wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F09D11WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5437,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f09d11wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 11,
+      "code": "AR60F11D11W",
+      "key": "ss|AR60F11D11W",
+      "image": "assets/products/AR60F11D11W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f11d11wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F11D11WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 4620,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f11d11wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 13,
+      "code": "AR60F13D12W",
+      "key": "ss|AR60F13D12W",
+      "image": "assets/products/AR60F13D12W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f13d12wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F13D12WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 4866,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f13d12wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 15,
+      "code": "AR60F15D12W",
+      "key": "ss|AR60F15D12W",
+      "image": "assets/products/AR60F15D12W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f15d12wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F15D12WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 4932,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f15d12wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 10,
+      "code": "AR50F10D13H",
+      "key": "ss|AR50F10D13H",
+      "image": "assets/products/AR50F10D13H.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar50f10d13h-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR50F10D13HT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5887,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar50f10d13h-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 7,
+      "code": "AR60F07C12W",
+      "key": "ss|AR60F07C12W",
+      "image": "assets/products/AR60F07C12W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f07c12wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F07C12WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5437,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f07c12wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 7,
+      "code": "AR60F07C11W",
+      "key": "ss|AR60F07C11W",
+      "image": "assets/products/AR60F07C11W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f07c11wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F07C11WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 6486,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f07c11wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 7,
+      "code": "AR60F07C14W",
+      "key": "ss|AR60F07C14W",
+      "image": "assets/products/AR60F07C14W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f07c14wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F07C14WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5386,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f07c14wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 9,
+      "code": "AR60F09C13W",
+      "key": "ss|AR60F09C13W",
+      "image": "assets/products/AR60F09C13W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f09c13wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F09C13WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5595,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f09c13wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 11,
+      "code": "AR60F11C13W",
+      "key": "ss|AR60F11C13W",
+      "image": "assets/products/AR60F11C13W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f11c13wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F11C13WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 4955,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f11c13wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 13,
+      "code": "AR60F13C13W",
+      "key": "ss|AR60F13C13W",
+      "image": "assets/products/AR60F13C13W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f13c13wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F13C13WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 6486,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f13c13wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "wall",
+      "py": 16,
+      "code": "AR60F16C14W",
+      "key": "ss|AR60F16C14W",
+      "image": "assets/products/AR60F16C14W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-ar60f16c14wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AR60F16C14WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 6486,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-ar60f16c14wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 13,
+      "code": "AP052BAPPBH2",
+      "key": "ss|AP052BAPPBH2",
+      "image": "assets/products/AP052BAPPBH2.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/103334000/103334492.jpg",
+      "note": "상품명: 삼성전자  AP052BAPPBH2S",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 8802,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/103334000/103334492.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP052BAPPBH2"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 16,
+      "code": "AP060BAPPBH2",
+      "key": "ss|AP060BAPPBH2",
+      "image": "assets/products/AP060BAPPBH2.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/106055000/106055122.jpg",
+      "note": "상품명: 삼성전자  AP060BAPPBH2S",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 8656,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/106055000/106055122.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP060BAPPBH2"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 18,
+      "code": "AP072BAPPBH2",
+      "key": "ss|AP072BAPPBH2",
+      "image": "assets/products/AP072BAPPBH2.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/106051000/106051289.jpg",
+      "note": "상품명: 삼성전자  AP072BAPPBH2S",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 7865,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/106051000/106051289.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP072BAPPBH2"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 23,
+      "code": "AP083BAPPBH2",
+      "key": "ss|AP083BAPPBH2",
+      "image": "assets/products/AP083BAPPBH2.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/101878000/101878384.jpg",
+      "note": "상품명: 삼성전자  AP083BAPPBH2S",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 7865,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/101878000/101878384.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP083BAPPBH2"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 17,
+      "code": "AF60F17D11W",
+      "key": "ss|AF60F17D11W",
+      "image": "assets/products/AF60F17D11W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-af60f17d11wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AF60F17D11WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5446,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-af60f17d11wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 19,
+      "code": "AF60F19D11W",
+      "key": "ss|AF60F19D11W",
+      "image": "assets/products/AF60F19D11W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-af60f19d11wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AF60F19D11WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5447,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-af60f19d11wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 17,
+      "code": "AF70F17D11W",
+      "key": "ss|AF70F17D11W",
+      "image": "assets/products/AF70F17D11W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-af70f17d11wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AF70F17D11WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5071,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-af70f17d11wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 19,
+      "code": "AF70F19D11W",
+      "key": "ss|AF70F19D11W",
+      "image": "assets/products/AF70F19D11W.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "삼성전자 공식(samsung.com)",
+      "source": "https://www.samsung.com/sec/air-conditioners/package-af70f19d11wt-d2c/",
+      "note": "삼성닷컴 PDP 제품 이미지(판매 SKU AF70F19D11WT)",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5070,
+      "source_image": "",
+      "source_page": "https://www.samsung.com/sec/air-conditioners/package-af70f19d11wt-d2c/"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 13,
+      "code": "AP052CSPFBH1PP",
+      "key": "ss|AP052CSPFBH1PP",
+      "image": "assets/products/AP052CSPFBH1PP.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/111254000/111254920.jpg",
+      "note": "상품명: 삼성전자  AP052CSPFBH1PP",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 15327,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/111254000/111254920.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP052CSPFBH1PP"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 15,
+      "code": "AP060CSPFBH1PP",
+      "key": "ss|AP060CSPFBH1PP",
+      "image": "assets/products/AP060CSPFBH1PP.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/111254000/111254966.jpg",
+      "note": "상품명: 삼성전자  AP060CSPFBH1PP",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 16479,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/111254000/111254966.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP060CSPFBH1PP"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 18,
+      "code": "AP072CSPFBH1PP",
+      "key": "ss|AP072CSPFBH1PP",
+      "image": "assets/products/AP072CSPFBH1PP.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/111255000/111255047.jpg",
+      "note": "상품명: 삼성전자  AP072CSPFBH1PP",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 16479,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/111255000/111255047.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP072CSPFBH1PP"
+    },
+    {
+      "brand": "ss",
+      "type": "stand",
+      "py": 23,
+      "code": "AP083CSPFBH1PP",
+      "key": "ss|AP083CSPFBH1PP",
+      "image": "assets/products/AP083CSPFBH1PP.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/middle/111255000/111255103.jpg",
+      "note": "상품명: 삼성전자  AP083CSPFBH1PP",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 15365,
+      "source_image": "https://photo3.enuri.info/data/images/service/middle/111255000/111255103.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP083CSPFBH1PP"
+    },
+    {
+      "brand": "ss",
+      "type": "multi",
+      "py": 18,
+      "code": "AF60F17D11W + AR60F06D1AQ0",
+      "key": "ss|AF60F17D11W + AR60F06D1AQ0",
+      "image": "assets/products/AF60F17D11W-AR60F06D1AQ0.jpg",
+      "match": "series",
+      "series_rep": "AF60F17D11W",
+      "source_type": "삼성닷컴/에누리 상품 이미지",
+      "source": "",
+      "note": "2in1(유풍 스탠드+벽걸이) — 스탠드 실내기 이미지 사용",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5446,
+      "source_image": "",
+      "source_page": ""
+    },
+    {
+      "brand": "ss",
+      "type": "multi",
+      "py": 18,
+      "code": "AF70F17D11W + AR60F06D1AQ0",
+      "key": "ss|AF70F17D11W + AR60F06D1AQ0",
+      "image": "assets/products/AF70F17D11W-AR60F06D1AQ0.jpg",
+      "match": "series",
+      "series_rep": "AF70F17D11W",
+      "source_type": "삼성닷컴/에누리 상품 이미지",
+      "source": "",
+      "note": "2in1(무풍 스탠드+벽걸이) — 스탠드 실내기 이미지 사용",
+      "size": [
+        600,
+        400
+      ],
+      "bytes": 5071,
+      "source_image": "",
+      "source_page": ""
+    },
+    {
+      "brand": "ss",
+      "type": "multi",
+      "py": 18,
+      "code": "AP072BAPPBH2 + AR60F07D12W",
+      "key": "ss|AP072BAPPBH2 + AR60F07D12W",
+      "image": "assets/products/AP072BAPPBH2-AR60F07D12W.jpg",
+      "match": "series",
+      "series_rep": "AP072BAPPBH2",
+      "source_type": "삼성닷컴/에누리 상품 이미지",
+      "source": "",
+      "note": "2in1(스탠드+벽걸이) — 스탠드 실내기 이미지 사용",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 7865,
+      "source_image": "",
+      "source_page": ""
+    },
+    {
+      "brand": "ss",
+      "type": "system",
+      "py": 6,
+      "code": "AC023CS1DBC1SY",
+      "key": "ss|AC023CS1DBC1SY",
+      "image": "assets/products/AC023CS1DBC1SY.jpg",
+      "match": "series",
+      "series_rep": "AC052CS1DBC1SY",
+      "source_type": "에누리 가격비교 카탈로그",
+      "source": "https://price.enuri.com/catalog/132523760",
+      "note": "AC0xxCS1DBC1SY 1Way 카세트 동일 계열 대표 이미지",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 14505,
+      "source_image": "",
+      "source_page": "https://price.enuri.com/catalog/132523760"
+    },
+    {
+      "brand": "ss",
+      "type": "system",
+      "py": 13,
+      "code": "AC052CS1DBC1SY",
+      "key": "ss|AC052CS1DBC1SY",
+      "image": "assets/products/AC052CS1DBC1SY.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 카탈로그",
+      "source": "https://price.enuri.com/catalog/132523760",
+      "note": "삼성 1Way 천장형 카세트 카탈로그 이미지",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 14505,
+      "source_image": "",
+      "source_page": "https://price.enuri.com/catalog/132523760"
+    },
+    {
+      "brand": "ss",
+      "type": "system",
+      "py": 15,
+      "code": "AC060CS1DBC1SY",
+      "key": "ss|AC060CS1DBC1SY",
+      "image": "assets/products/AC060CS1DBC1SY.jpg",
+      "match": "series",
+      "series_rep": "AC052CS1DBC1SY",
+      "source_type": "에누리 가격비교 카탈로그",
+      "source": "https://price.enuri.com/catalog/132523760",
+      "note": "AC0xxCS1DBC1SY 1Way 카세트 동일 계열 대표 이미지",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 14505,
+      "source_image": "",
+      "source_page": "https://price.enuri.com/catalog/132523760"
+    },
+    {
+      "brand": "ss",
+      "type": "system",
+      "py": 18,
+      "code": "AC072CS1DBC1SY",
+      "key": "ss|AC072CS1DBC1SY",
+      "image": "assets/products/AC072CS1DBC1SY.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 카탈로그",
+      "source": "https://price.enuri.com/catalog/133057268",
+      "note": "AC072CS1DBC1SS(색상/판매 접미사 차이) 카탈로그 이미지 — 동일 외관",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 14505,
+      "source_image": "",
+      "source_page": "https://price.enuri.com/catalog/133057268"
+    },
+    {
+      "brand": "ss",
+      "type": "system",
+      "py": 40,
+      "code": "AC145CS4FHH2SY",
+      "key": "ss|AC145CS4FHH2SY",
+      "image": "assets/products/AC145CS4FHH2SY.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 카탈로그",
+      "source": "https://price.enuri.com/catalog/111810917",
+      "note": "AC145CS4FHH2ST(판매 접미사 차이) 4Way 카세트 이미지 — 동일 외관",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 39610,
+      "source_image": "",
+      "source_page": "https://price.enuri.com/catalog/111810917"
+    },
+    {
+      "brand": "cr",
+      "type": "wall",
+      "py": 6,
+      "code": "DARB-0061GAWSD",
+      "key": "cr|DARB-0061GAWSD",
+      "image": "assets/products/DARB-0061GAWSD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 4360,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "wall",
+      "py": 6,
+      "code": "AARB-0062GDWSD",
+      "key": "cr|AARB-0062GDWSD",
+      "image": "assets/products/AARB-0062GDWSD.jpg",
+      "match": "series",
+      "series_rep": "DARB-0061GAWSD",
+      "source_type": "캐리어 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "AARB 개별 이미지 없음 — 동일 벽걸이 계열(DARB) 이미지 사용",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 4360,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "wall",
+      "py": 8,
+      "code": "DARB-0081GAWSD",
+      "key": "cr|DARB-0081GAWSD",
+      "image": "assets/products/DARB-0081GAWSD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 4360,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "wall",
+      "py": 10,
+      "code": "DARB-0101GAWSD",
+      "key": "cr|DARB-0101GAWSD",
+      "image": "assets/products/DARB-0101GAWSD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 4360,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "wall",
+      "py": 16,
+      "code": "DARB-0162GDWSD",
+      "key": "cr|DARB-0162GDWSD",
+      "image": "assets/products/DARB-0162GDWSD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 카탈로그",
+      "source": "https://price.enuri.com/catalog/148338366",
+      "note": "카탈로그 이미지(면적 표기 삭제 후 흰 배경 유지)",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 7982,
+      "source_image": "",
+      "source_page": "https://price.enuri.com/catalog/148338366"
+    },
+    {
+      "brand": "cr",
+      "type": "wall",
+      "py": 7,
+      "code": "CSV-Q071ET",
+      "key": "cr|CSV-Q071ET",
+      "image": "assets/products/CSV-Q071ET.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 6647,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "stand",
+      "py": 16,
+      "code": "EASB-0161RHAMD",
+      "key": "cr|EASB-0161RHAMD",
+      "image": "assets/products/EASB-0161RHAMD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 6143,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "stand",
+      "py": 18,
+      "code": "EASB-0181RAAMD",
+      "key": "cr|EASB-0181RAAMD",
+      "image": "assets/products/EASB-0181RAAMD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/135620000/135620965.jpg",
+      "note": "캐리어 오퍼스 스탠드 상품 이미지",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 7014,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/135620000/135620965.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=EASB-0181RAAMD"
+    },
+    {
+      "brand": "cr",
+      "type": "stand",
+      "py": 18,
+      "code": "EASB-0183XAWMD",
+      "key": "cr|EASB-0183XAWMD",
+      "image": "assets/products/EASB-0183XAWMD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 카탈로그",
+      "source": "https://price.enuri.com/catalog/147022901",
+      "note": "카탈로그 이미지(면적 표기 삭제)",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 8620,
+      "source_image": "",
+      "source_page": "https://price.enuri.com/catalog/147022901"
+    },
+    {
+      "brand": "cr",
+      "type": "stand",
+      "py": 23,
+      "code": "EASB-0231RAAMD",
+      "key": "cr|EASB-0231RAAMD",
+      "image": "assets/products/EASB-0231RAAMD.jpg",
+      "match": "series",
+      "series_rep": "EASB-0181RAAMD",
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "",
+      "note": "EASB 스탠드 동일 계열 대표 이미지",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 7014,
+      "source_image": "",
+      "source_page": ""
+    },
+    {
+      "brand": "cr",
+      "type": "stand",
+      "py": 16,
+      "code": "RSQC161AAWWSD",
+      "key": "cr|RSQC161AAWWSD",
+      "image": "assets/products/RSQC161AAWWSD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "G마켓 상품 이미지",
+      "source": "https://gdimg.gmarket.co.kr/4657486362/goodsimage?ver=38536432508",
+      "note": "상품 이미지에서 판촉 배지 영역 제거(크롭)",
+      "size": [
+        210,
+        600
+      ],
+      "bytes": 10751,
+      "source_image": "",
+      "source_page": "https://gdimg.gmarket.co.kr/4657486362/goodsimage?ver=38536432508"
+    },
+    {
+      "brand": "cr",
+      "type": "system",
+      "py": 9,
+      "code": "DACP-0091GAWSD",
+      "key": "cr|DACP-0091GAWSD",
+      "image": "assets/products/DACP-0091GAWSD.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 8553,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "system",
+      "py": 36,
+      "code": "CTV-Q1303FX",
+      "key": "cr|CTV-Q1303FX",
+      "image": "assets/products/CTV-Q1303FX.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 15365,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "system",
+      "py": 40,
+      "code": "CTV-Q1453FX",
+      "key": "cr|CTV-Q1453FX",
+      "image": "assets/products/CTV-Q1453FX.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 15365,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "cr",
+      "type": "system",
+      "py": 40,
+      "code": "DATQ-1451GAWSX",
+      "key": "cr|DATQ-1451GAWSX",
+      "image": "assets/products/DATQ-1451GAWSX.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "캐리어(오텍캐리어) 공식",
+      "source": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104",
+      "note": "캐리어 공식 제품 이미지(코드별 썸네일 400x520)",
+      "size": [
+        400,
+        520
+      ],
+      "bytes": 14883,
+      "source_image": "",
+      "source_page": "https://www.carrier.co.kr/product/productsByCtgCd?hrnkMenu=FPD0104"
+    },
+    {
+      "brand": "ss",
+      "type": "large",
+      "py": 23,
+      "code": "AP083BAPPHH2",
+      "key": "ss|AP083BAPPHH2",
+      "image": "assets/products/AP083BAPPHH2.jpg",
+      "match": "series",
+      "series_rep": "AP145BAPPHH2",
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "",
+      "note": "AP###BAPPHH2 상업용 스탠드 동일 계열 대표 이미지(AP145BAPPHH2)",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 14232,
+      "source_image": "",
+      "source_page": ""
+    },
+    {
+      "brand": "ss",
+      "type": "large",
+      "py": 40,
+      "code": "AP145BAPPHH2",
+      "key": "ss|AP145BAPPHH2",
+      "image": "assets/products/AP145BAPPHH2.jpg",
+      "match": "exact",
+      "series_rep": null,
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "https://photo3.enuri.info/data/images/service/dnw/master/104657000/104657031.jpg",
+      "note": "상품명: 삼성전자  AP145BAPPHH2S",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 14232,
+      "source_image": "https://photo3.enuri.info/data/images/service/dnw/master/104657000/104657031.jpg",
+      "source_page": "https://www.enuri.com/search.jsp?keyword=AP145BAPPHH2"
+    },
+    {
+      "brand": "cr",
+      "type": "large",
+      "py": 23,
+      "code": "EASB-0231RAAMD",
+      "key": "cr|EASB-0231RAAMD",
+      "image": "assets/products/EASB-0231RAAMD.jpg",
+      "match": "series",
+      "series_rep": "EASB-0181RAAMD",
+      "source_type": "에누리 가격비교 상품 이미지",
+      "source": "",
+      "note": "EASB 스탠드 동일 계열 대표 이미지",
+      "size": [
+        500,
+        500
+      ],
+      "bytes": 7014,
+      "source_image": "",
+      "source_page": ""
+    }
+  ]
+}
