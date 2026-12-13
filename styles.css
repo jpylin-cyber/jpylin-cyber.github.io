@@ -407,6 +407,7 @@ input, select, textarea { font-family: inherit; }
 .feat--on { color: var(--navy); border: 1px solid var(--navy-100); background: #f6faff; }
 .feat--req { color: #fff; background: var(--red); border-color: var(--red); }
 .pcard__price { font-size: 1rem; font-weight: 800; color: var(--red); }
+.pcard__price--won { font-size: 1.2rem; letter-spacing: -.02em; }
 .pcard__price small { display: block; font-size: .84rem; font-weight: 600; color: var(--muted); margin-top: 1px; }
 .pcard .btn { margin-top: auto; }
 .pcard__none { color: var(--muted); font-size: .95rem; line-height: 1.6; }
@@ -809,6 +810,8 @@ body.modal-open { overflow: hidden; }
 .page-sales .pcard__specs span { font-size: .8rem; padding: 2px 7px; }
 .page-sales .feat { font-size: .78rem; padding: 2px 7px; }
 .page-sales .pcard__price { font-size: .96rem; }
+.page-sales .pcard__price--won { font-size: 1.16rem; }
+.page-sales .pcard__price small { font-size: .78rem; }
 .page-sales .pcard .btn { min-height: 44px; font-size: .94rem; border-radius: 12px; }
 .page-sales .note { font-size: .84rem; line-height: 1.55; }
 .page-sales .actions { margin-top: 14px; }

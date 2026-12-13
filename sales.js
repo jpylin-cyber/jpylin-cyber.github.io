@@ -3,7 +3,8 @@
    · 기기 종류(5종) → 평수 → 용도 → 에너지 → 주요 기능 순서로 고르면
      LG 휘센 / 삼성(무풍·상업용) / 캐리어(에어로·상업용) 모델을 비교합니다.
    · 모델명은 LG 가정용 단가표, 삼성 단가표, 캐리어 공개 판매 사양 기준입니다.
-   · 가격은 표시하지 않고 '특가·재고 상담'으로 안내합니다.
+   · 주거용(LG·삼성 단가표에 있는 모델)은 판매가 = 배관 포함 매입가 + 기본 설치비로 표시하고,
+     단가표에 없는 모델은 '특가·재고 상담'으로 안내합니다.
    ========================================================================== */
 
 (function () {
@@ -161,6 +162,77 @@
     { b: 'cr', t: 'large', py: 23, code: 'EASB-0231RAAMD', sub: '상업용 스탠드', cap: '8.3kW', grade: '—', purpose: 'cool', f: ['dry'] }
   ];
 
+  /* ==========================================================================
+     판매가 = 배관 포함 매입가(mat) + 기본 설치비(fee)
+     · mat: 배관·자재까지 포함한 매입가(VAT 포함)
+       - LG  : 「LG 26.12. 가정용 단가표」 판매 가격 > 자재 포함
+       - 삼성: 「훼밀리단가표 26.10.20」 판매가(VAT포함) + 배관 자재비(MAT_ADD)
+     · fee: 기본 설치비 (대표님 기준)
+       벽걸이 9평 이하 120,000 / 11평 이상 150,000
+       스탠드 기본 150,000 / 배관 6+15 180,000
+       2in1 기본 250,000 / 스탠드 배관 6+15 280,000
+     · 두 단가표에 없는 모델(중대형·시스템·캐리어·일부 보급/구형)은 가격 없이 상담 안내
+     ========================================================================== */
+  var FEE = {
+    wallSmall: 120000, wallLarge: 150000,
+    stand: 150000, stand15: 180000,
+    multi: 250000, multi15: 280000
+  };
+
+  /* 삼성 단가표는 자재 제외가 → LG 단가표의 (자재 포함 − 자재 제외) 차액으로 배관 규격별 자재비를 잡음
+     6/9 5m 38,500~41,800 → 40,000 · 6/12 5m 52,850~56,000 → 54,000
+     6/15 5m 69,300 → 69,000 · 9/15 5m 75,500 → 76,000
+     스탠드 8m는 6/12 8m 차액 120,000~129,000 → 129,000 (5m 대비 +75,000으로 6/15·9/15 8m 산출) */
+  var MAT_ADD = {
+    '6/9 5m': 40000, '6/12 5m': 54000, '6/15 5m': 69000, '9/15 5m': 76000,
+    '6/12 8m': 129000, '6/15 8m': 144000, '9/15 8m': 150000
+  };
+
+  /* '브랜드|모델명' → { mat: 배관 포함 매입가, fee: 기본 설치비, pipe: 배관 규격·기본 길이 }
+     가격을 바꿀 때는 해당 모델의 숫자만 고치면 됩니다. */
+  var PRICES = {
+    /* LG 휘센 · 벽걸이 */
+    'lg|SQ06EZ1WBS': { mat: 435000, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SQ09GJ1WAS': { mat: 805100, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SQ11GK1WES': { mat: 1070800, fee: FEE.wallLarge, pipe: '6/12 5m' },
+    'lg|SQ13GK1WAS': { mat: 1124700, fee: FEE.wallLarge, pipe: '6/15 5m' },
+    'lg|SQ16GK1WAS': { mat: 1279900, fee: FEE.wallLarge, pipe: '6/15 5m' },
+    'lg|SQ06GJ1WFS': { mat: 766300, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SQ07GS9EES': { mat: 1196500, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SQ07GJ3WES': { mat: 908500, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SQ09GK1WES': { mat: 1028400, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SW07GJ1WAS': { mat: 1013100, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SW09GK1WAS': { mat: 1126300, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SW13GK1WAS': { mat: 1310900, fee: FEE.wallLarge, pipe: '6/12 5m' },
+    'lg|SW16FK1WBS': { mat: 1544000, fee: FEE.wallLarge, pipe: '9/15 5m' },
+    'lg|SW07GK1WES': { mat: 1433400, fee: FEE.wallSmall, pipe: '6/12 5m' },
+    'lg|SW09FS1EES': { mat: 1553400, fee: FEE.wallSmall, pipe: '6/12 5m' },
+    /* LG 휘센 · 스탠드 */
+    'lg|FQ18GU2EA1': { mat: 2004200, fee: FEE.stand, pipe: '6/12 8m' },
+    'lg|FQ18GU1EA1': { mat: 1875200, fee: FEE.stand, pipe: '6/12 8m' },
+    'lg|FW16FC1EA1': { mat: 2214000, fee: FEE.stand, pipe: '6/12 8m' },
+    'lg|FW18EV3EA1': { mat: 2816000, fee: FEE.stand, pipe: '6/12 8m' },
+    /* LG 휘센 · 2in1 */
+    'lg|FQ18GW1HN2': { mat: 1744400, fee: FEE.multi, pipe: '6/12 8m' },
+    'lg|FQ18GU2EA2': { mat: 2305200, fee: FEE.multi, pipe: '6/9 7m' },
+    'lg|FQ18GU1EA2': { mat: 2176200, fee: FEE.multi, pipe: '6/9 7m' },
+    /* 삼성 · 벽걸이 */
+    'ss|AR06D1150HZ': { mat: 370000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'ss|AR60F07D12W': { mat: 590000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'ss|AR60F09D11W': { mat: 760000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'ss|AR60F11D11W': { mat: 780000 + MAT_ADD['6/12 5m'], fee: FEE.wallLarge, pipe: '6/12 5m' },
+    'ss|AR60F13D12W': { mat: 900000 + MAT_ADD['6/12 5m'], fee: FEE.wallLarge, pipe: '6/12 5m' },
+    'ss|AR60F15D12W': { mat: 960000 + MAT_ADD['6/15 5m'], fee: FEE.wallLarge, pipe: '6/15 5m' },
+    'ss|AR60F07C12W': { mat: 840000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'ss|AR60F07C14W': { mat: 800000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'ss|AR60F09C13W': { mat: 920000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'ss|AR60F13C13W': { mat: 1080000 + MAT_ADD['6/12 5m'], fee: FEE.wallLarge, pipe: '6/12 5m' },
+    'ss|AR60F16C14W': { mat: 1250000 + MAT_ADD['6/12 5m'], fee: FEE.wallLarge, pipe: '6/12 5m' },
+    /* 삼성 · 스탠드 */
+    'ss|AP052BAPPBH2': { mat: 1190000 + MAT_ADD['6/12 8m'], fee: FEE.stand, pipe: '6/12 8m' },
+    'ss|AP060BAPPBH2': { mat: 1200000 + MAT_ADD['6/12 8m'], fee: FEE.stand, pipe: '6/12 8m' }
+  };
+
   var GRADE_RANK = { '1등급': 1, '2등급': 2, '3등급': 3, '4등급': 4, '5등급': 5, '—': 6 };
 
   var state = { device: 'wall', size: '6', purpose: 'heat', energy: 'value', feats: [], focus: null };
@@ -174,6 +246,13 @@
 
   function dev() { return DEVICES[state.device]; }
   function won(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+
+  /* 배관 포함 매입가 + 기본 설치비 = 표시 판매가 */
+  function priceOf(m) { return (m && PRICES[m.b + '|' + m.code]) || null; }
+  function priceText(m) {
+    var p = priceOf(m);
+    return p ? won(p.mat + p.fee) + '원' : '';
+  }
 
   function sizeLabel() {
     var hit = dev().sizes.filter(function (s) { return s.v === state.size; })[0];
@@ -265,12 +344,17 @@
     var specs = '<span>' + best.cap + '</span><span>' + (best.grade === '—' ? '등급 미표기' : best.grade) + '</span>';
     if (c.energyMiss && state.energy === 'grade1') specs += '<span>1등급은 상담</span>';
 
+    var pr = priceOf(best);
+    var priceHtml = pr
+      ? '<p class="pcard__price pcard__price--won">' + won(pr.mat + pr.fee) + '원<small>기본 설치비 포함 · 배관 ' + pr.pipe + ' 기준</small></p>'
+      : '<p class="pcard__price">특가 · 재고 상담<small>설치 포함 맞춤 견적</small></p>';
+
     return '<article class="pcard">'
       + '<div class="pcard__brand"><strong>' + brandName + '</strong>' + badge + '</div>'
       + '<div class="pcard__code">' + best.code + (best.sub ? '<small>' + best.sub + '</small>' : '') + '</div>'
       + '<div class="pcard__specs">' + specs + '</div>'
       + '<div class="feats">' + featChips(best) + '</div>'
-      + '<p class="pcard__price">특가 · 재고 상담<small>설치 포함 맞춤 견적</small></p>'
+      + priceHtml
       + (alts.length ? '<p class="pcard__alt">같은 조건 다른 모델: ' + alts.join(' · ') + '</p>' : '')
       + '<button type="button" class="btn btn--navy btn--sm btn--block" data-inquiry data-model="' + brand + '|' + best.code + '">이 모델 상담</button>'
       + '</article>';
@@ -419,10 +503,15 @@
 
     if (state.focus) {
       var m = MODELS.filter(function (x) { return x.b === state.focus.brand && x.code === state.focus.code; })[0];
-      rows.push({ k: '상담 모델', v: BRANDS[state.focus.brand].name + ' ' + state.focus.code + (m ? ' (' + m.cap + ')' : '') });
+      var focusPrice = m ? priceText(m) : '';
+      rows.push({ k: '상담 모델', v: BRANDS[state.focus.brand].name + ' ' + state.focus.code + (m ? ' (' + m.cap + ')' : '')
+        + (focusPrice ? ' · ' + focusPrice : ' · 특가·재고 상담') });
     } else {
       var recos = currentRecos();
-      var line = Object.keys(recos).map(function (k) { return BRANDS[k].name + ' ' + recos[k].code; }).join(' / ');
+      var line = Object.keys(recos).map(function (k) {
+        var t = priceText(recos[k]);
+        return BRANDS[k].name + ' ' + recos[k].code + (t ? ' ' + t : '');
+      }).join(' / ');
       rows.push({ k: '추천 모델', v: line || '조건에 맞는 모델을 특가·재고 상담으로 안내' });
     }
     return { page: '1. 온라인 몰', rows: rows };
