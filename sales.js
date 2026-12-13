@@ -491,12 +491,12 @@
     return [m.ln, m.sub].filter(Boolean).join(' · ');
   }
 
-  /* 카드 썸네일 (제품 사진). 이미지가 없는 모델은 사진 영역을 그리지 않습니다. */
+  /* 카드 제품 사진 (카드 가로폭 전체). 이미지가 없는 모델은 사진 영역을 그리지 않습니다. */
   function shotOf(m) {
     var file = SHOTS[m.b + '|' + m.code];
     if (!file) return '';
     return '<div class="pcard__shot"><img src="' + file + '" alt="' + BRANDS[m.b].name + ' ' + m.code
-      + ' 제품 사진" loading="lazy" decoding="async" width="176" height="176"></div>';
+      + ' 제품 사진" loading="lazy" decoding="async"></div>';
   }
 
   function featChips(m) {
@@ -540,10 +540,8 @@
 
     return '<article class="pcard">'
       + '<div class="pcard__brand"><strong>' + brandName + '</strong>' + badge + '</div>'
-      + '<div class="pcard__head">'
-      + '<div class="pcard__code">' + best.code + (lineup ? '<small>' + lineup + '</small>' : '') + '</div>'
       + shotOf(best)
-      + '</div>'
+      + '<div class="pcard__code">' + best.code + (lineup ? '<small>' + lineup + '</small>' : '') + '</div>'
       + '<div class="pcard__specs">' + specs + '</div>'
       + (chips ? '<div class="feats">' + chips + '</div>' : '')
       + priceHtml
