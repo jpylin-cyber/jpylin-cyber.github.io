@@ -5,6 +5,8 @@
    · 모델명은 LG 가정용 단가표, 삼성 단가표, 캐리어 공개 판매 사양 기준입니다.
    · 주거용(LG·삼성 단가표에 있는 모델)은 판매가 = 배관 포함 매입가 + 기본 설치비로 표시하고,
      단가표에 없는 모델은 '특가·재고 상담'으로 안내합니다.
+   · 첫 화면은 '냉방 전용 · 저가순'입니다. 가격이 있는 모델을 싼 순서로 먼저 보여 주고,
+     가격이 없는 모델은 카드 맨 뒤에 둡니다.
    ========================================================================== */
 
 (function () {
@@ -38,9 +40,10 @@
     },
     stand: {
       label: '스탠드형',
+      def: '16',
       sizes: [
-        { v: '15', py: 16 }, { v: '16', py: 16 }, { v: '18', py: 18 },
-        { v: '20', py: 19 }, { v: '23', py: 23 }, { v: '25', py: 25 }
+        { v: '13', py: 13 }, { v: '15', py: 16 }, { v: '16', py: 16 },
+        { v: '18', py: 18 }, { v: '20', py: 19 }, { v: '23', py: 23 }, { v: '25', py: 25 }
       ],
       tol: 2
     },
@@ -79,6 +82,7 @@
     { b: 'lg', t: 'wall', py: 7, code: 'SQ07GS9EES', cap: '2.8kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai'] },
     { b: 'lg', t: 'wall', py: 7, code: 'SQ07GJ3WES', cap: '2.8kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai', 'uv'] },
     { b: 'lg', t: 'wall', py: 9, code: 'SQ09GJ1WAS', cap: '3.6kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    { b: 'lg', t: 'wall', py: 10, code: 'SQ10GJ1WAS', cap: '10평형', grade: '3등급', purpose: 'cool', f: ['dry'] },
     { b: 'lg', t: 'wall', py: 11, code: 'SQ11GK1WES', cap: '4.2kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai'] },
     { b: 'lg', t: 'wall', py: 13, code: 'SQ13GK1WAS', cap: '5.2kW', grade: '2등급', purpose: 'cool', f: ['dry'] },
     { b: 'lg', t: 'wall', py: 16, code: 'SQ16GK1WAS', cap: '6.5kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
@@ -86,11 +90,13 @@
     { b: 'lg', t: 'wall', py: 7, code: 'SW07GJ1WAS', cap: '2.8kW', grade: '4등급', purpose: 'heat', f: ['dry'] },
     { b: 'lg', t: 'wall', py: 7, code: 'SW07GK1WES', cap: '2.8kW', grade: '1등급', purpose: 'heat', f: ['dry', 'smart', 'ai'] },
     { b: 'lg', t: 'wall', py: 9, code: 'SW09GK1WAS', cap: '3.6kW', grade: '3등급', purpose: 'heat', f: ['dry'] },
+    { b: 'lg', t: 'wall', py: 11, code: 'SW11GK1WAS', cap: '4.2kW', grade: '2등급', purpose: 'heat', f: ['dry'] },
     { b: 'lg', t: 'wall', py: 9, code: 'SW09FS1EES', cap: '3.6kW', grade: '1등급', purpose: 'heat', f: ['dry', 'smart', 'ai'] },
     { b: 'lg', t: 'wall', py: 13, code: 'SW13GK1WAS', cap: '5.2kW', grade: '2등급', purpose: 'heat', f: ['dry'] },
     { b: 'lg', t: 'wall', py: 16, code: 'SW16FK1WBS', cap: '6.5kW', grade: '4등급', purpose: 'heat', f: ['dry'] },
     /* ---------------- LG 휘센 · 스탠드 */
     { b: 'lg', t: 'stand', py: 18, code: 'FQ18GU2EA1', sub: '뷰2 공기청정', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['air', 'dry'] },
+    { b: 'lg', t: 'stand', py: 18, code: 'FQ18GW1HN1', sub: '스윙', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
     { b: 'lg', t: 'stand', py: 18, code: 'FQ18GC1EA1', sub: '보급형', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
     { b: 'lg', t: 'stand', py: 18, code: 'FQ18FV3EE1', cap: '7.2kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
     { b: 'lg', t: 'stand', py: 22, code: 'FQ22GV3EA1', cap: '8.2kW', grade: '2등급', purpose: 'cool', f: ['uv', 'dry'] },
@@ -110,25 +116,34 @@
     { b: 'ss', t: 'wall', py: 9, code: 'AR60F09D11W', cap: '3.6kW', grade: '1등급', purpose: 'cool', f: ['windfree', 'dry', 'ai'] },
     { b: 'ss', t: 'wall', py: 11, code: 'AR60F11D11W', cap: '4.2kW', grade: '1등급', purpose: 'cool', f: ['windfree', 'dry', 'ai'] },
     { b: 'ss', t: 'wall', py: 13, code: 'AR60F13D12W', cap: '5.2kW', grade: '2등급', purpose: 'cool', f: ['windfree', 'dry'] },
-    { b: 'ss', t: 'wall', py: 15, code: 'AR60F15D12W', sub: '16평형', cap: '6.5kW', grade: '3등급', purpose: 'cool', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 15, code: 'AR60F15D12W', sub: '16평형', cap: '6.5kW', grade: '2등급', purpose: 'cool', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 10, code: 'AR50F10D13H', cap: '10평형', grade: '3등급', purpose: 'cool', f: ['dry'] },
     /* ---------------- 삼성 · 벽걸이 냉난방 */
-    { b: 'ss', t: 'wall', py: 7, code: 'AR60F07C12W', cap: '2.8kW', grade: '2등급', purpose: 'heat', f: ['windfree', 'dry'] },
-    { b: 'ss', t: 'wall', py: 7, code: 'AR60F07C14W', cap: '2.8kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
-    { b: 'ss', t: 'wall', py: 9, code: 'AR60F09C13W', cap: '3.6kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
-    { b: 'ss', t: 'wall', py: 13, code: 'AR60F13C13W', cap: '5.2kW', grade: '2등급', purpose: 'heat', f: ['windfree', 'dry'] },
-    { b: 'ss', t: 'wall', py: 16, code: 'AR60F16C14W', cap: '6.5kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
-    /* ---------------- 삼성 · 스탠드 */
+    { b: 'ss', t: 'wall', py: 7, code: 'AR60F07C12W', cap: '2.8kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 7, code: 'AR60F07C11W', cap: '2.8kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
+    { b: 'ss', t: 'wall', py: 7, code: 'AR60F07C14W', cap: '2.8kW', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 9, code: 'AR60F09C13W', cap: '3.6kW', grade: '2등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
+    { b: 'ss', t: 'wall', py: 11, code: 'AR60F11C13W', cap: '4.2kW', grade: '2등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
+    { b: 'ss', t: 'wall', py: 13, code: 'AR60F13C13W', cap: '5.2kW', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 16, code: 'AR60F16C14W', cap: '6.5kW', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
+    /* ---------------- 삼성 · 스탠드 냉방 */
     { b: 'ss', t: 'stand', py: 13, code: 'AP052BAPPBH2', cap: '13평형', grade: '3등급', purpose: 'cool', f: ['windfree'] },
-    { b: 'ss', t: 'stand', py: 16, code: 'AP060BAPPBH2', cap: '16평형', grade: '—', purpose: 'cool', f: ['windfree'] },
-    { b: 'ss', t: 'stand', py: 18, code: 'AP072BAPPHH2', cap: '7.2kW', grade: '—', purpose: 'cool', f: ['windfree'] },
-    { b: 'ss', t: 'stand', py: 23, code: 'AP083BAPPHH2', cap: '8.3kW', grade: '—', purpose: 'cool', f: ['windfree'] },
-    { b: 'ss', t: 'stand', py: 17, code: 'AF60F17D11W', cap: '17평형', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry'] },
-    { b: 'ss', t: 'stand', py: 19, code: 'AF60F19D11W', cap: '19평형', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry'] },
-    { b: 'ss', t: 'stand', py: 19, code: 'AF90H19D27SS', cap: '7.7kW', grade: '1등급', purpose: 'heat', f: ['uv', 'ai'] },
-    { b: 'ss', t: 'stand', py: 18, code: 'AF80F18D28WS', cap: '7.2kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'air', 'uv', 'ai'] },
+    { b: 'ss', t: 'stand', py: 16, code: 'AP060BAPPBH2', cap: '16평형', grade: '4등급', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'stand', py: 18, code: 'AP072BAPPBH2', cap: '7.2kW', grade: '4등급', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'stand', py: 23, code: 'AP083BAPPBH2', cap: '8.3kW', grade: '4등급', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'stand', py: 17, code: 'AF60F17D11W', sub: '유풍', cap: '7.0kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    { b: 'ss', t: 'stand', py: 19, code: 'AF60F19D11W', sub: '유풍', cap: '19평형', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    { b: 'ss', t: 'stand', py: 17, code: 'AF70F17D11W', sub: '무풍', cap: '17평형', grade: '3등급', purpose: 'cool', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'stand', py: 19, code: 'AF70F19D11W', sub: '무풍', cap: '19평형', grade: '3등급', purpose: 'cool', f: ['windfree', 'dry'] },
+    /* ---------------- 삼성 · 스탠드 냉난방 1등급 (세트 가격) */
+    { b: 'ss', t: 'stand', py: 13, code: 'AP052CSPFBH1PP', cap: '5.2kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'ai'] },
+    { b: 'ss', t: 'stand', py: 15, code: 'AP060CSPFBH1PP', cap: '6.0kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'ai'] },
+    { b: 'ss', t: 'stand', py: 18, code: 'AP072CSPFBH1PP', cap: '7.2kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'ai'] },
+    { b: 'ss', t: 'stand', py: 23, code: 'AP083CSPFBH1PP', cap: '8.3kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'ai'] },
     /* ---------------- 삼성 · 2in1 멀티 (스탠드+벽걸이) */
-    { b: 'ss', t: 'multi', py: 18, code: 'AF60F17D11W + AR60F07D12W', sub: '스탠드+벽걸이 조합', cap: '17+7평', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry'] },
-    { b: 'ss', t: 'multi', py: 18, code: 'AP072BAPPHH2 + AR60F07D12W', sub: '스탠드+벽걸이 조합', cap: '18+7평', grade: '—', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'multi', py: 18, code: 'AF60F17D11W + AR60F06D1AQ0', sub: '유풍 17+6', cap: '17+6평', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    { b: 'ss', t: 'multi', py: 18, code: 'AF70F17D11W + AR60F06D1AQ0', sub: '무풍 17+6', cap: '17+6평', grade: '3등급', purpose: 'cool', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'multi', py: 18, code: 'AP072BAPPBH2 + AR60F07D12W', sub: '스탠드+벽걸이 조합', cap: '18+7평', grade: '—', purpose: 'cool', f: ['windfree'] },
     /* ---------------- 삼성 · 시스템 4Way */
     { b: 'ss', t: 'system', py: 6, code: 'AC023CS1DBC1SY', sub: '4Way', cap: '2.3kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
     { b: 'ss', t: 'system', py: 13, code: 'AC052CS1DBC1SY', sub: '4Way', cap: '5.2kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
@@ -185,7 +200,10 @@
      스탠드 8m는 6/12 8m 차액 120,000~129,000 → 129,000 (5m 대비 +75,000으로 6/15·9/15 8m 산출) */
   var MAT_ADD = {
     '6/9 5m': 40000, '6/12 5m': 54000, '6/15 5m': 69000, '9/15 5m': 76000,
-    '6/12 8m': 129000, '6/15 8m': 144000, '9/15 8m': 150000
+    '6/12 8m': 129000, '6/15 8m': 144000, '9/15 8m': 150000,
+    /* 2in1은 실외기 1대에 스탠드·벽걸이를 연결하므로 LG 2in1(FQ18GW1HN2 등)
+       자재 포함−제외 차액 184,000~197,800원 중 낮은 값인 184,000원을 적용 */
+    '2in1': 184000
   };
 
   /* '브랜드|모델명' → { mat: 배관 포함 매입가, fee: 기본 설치비, pipe: 배관 규격·기본 길이 }
@@ -207,9 +225,13 @@
     'lg|SW16FK1WBS': { mat: 1544000, fee: FEE.wallLarge, pipe: '9/15 5m' },
     'lg|SW07GK1WES': { mat: 1433400, fee: FEE.wallSmall, pipe: '6/12 5m' },
     'lg|SW09FS1EES': { mat: 1553400, fee: FEE.wallSmall, pipe: '6/12 5m' },
+    'lg|SQ10GJ1WAS': { mat: 805100, fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'lg|SW11GK1WAS': { mat: 1231200, fee: FEE.wallLarge, pipe: '6/12 5m' },
+    'lg|SQ11GK1WES': { mat: 1070800, fee: FEE.wallLarge, pipe: '6/12 5m' },
     /* LG 휘센 · 스탠드 */
     'lg|FQ18GU2EA1': { mat: 2004200, fee: FEE.stand, pipe: '6/12 8m' },
     'lg|FQ18GU1EA1': { mat: 1875200, fee: FEE.stand, pipe: '6/12 8m' },
+    'lg|FQ18GW1HN1': { mat: 1464400, fee: FEE.stand, pipe: '6/12 8m' },
     'lg|FW16FC1EA1': { mat: 2214000, fee: FEE.stand, pipe: '6/12 8m' },
     'lg|FW18EV3EA1': { mat: 2816000, fee: FEE.stand, pipe: '6/12 8m' },
     /* LG 휘센 · 2in1 */
@@ -228,14 +250,31 @@
     'ss|AR60F09C13W': { mat: 920000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
     'ss|AR60F13C13W': { mat: 1080000 + MAT_ADD['6/12 5m'], fee: FEE.wallLarge, pipe: '6/12 5m' },
     'ss|AR60F16C14W': { mat: 1250000 + MAT_ADD['6/12 5m'], fee: FEE.wallLarge, pipe: '6/12 5m' },
-    /* 삼성 · 스탠드 */
+    'ss|AR50F10D13H': { mat: 520000 + MAT_ADD['6/9 5m'], fee: FEE.wallSmall, pipe: '6/9 5m' },
+    'ss|AR60F07C11W': { mat: 1150000 + MAT_ADD['6/12 5m'], fee: FEE.wallSmall, pipe: '6/12 5m' },
+    'ss|AR60F11C13W': { mat: 1020000 + MAT_ADD['6/12 5m'], fee: FEE.wallLarge, pipe: '6/12 5m' },
+    /* 삼성 · 스탠드 냉방 */
     'ss|AP052BAPPBH2': { mat: 1190000 + MAT_ADD['6/12 8m'], fee: FEE.stand, pipe: '6/12 8m' },
-    'ss|AP060BAPPBH2': { mat: 1200000 + MAT_ADD['6/12 8m'], fee: FEE.stand, pipe: '6/12 8m' }
+    'ss|AP060BAPPBH2': { mat: 1200000 + MAT_ADD['6/12 8m'], fee: FEE.stand, pipe: '6/12 8m' },
+    'ss|AP072BAPPBH2': { mat: 1300000 + MAT_ADD['6/15 8m'], fee: FEE.stand15, pipe: '6/15 8m' },
+    'ss|AP083BAPPBH2': { mat: 1360000 + MAT_ADD['9/15 8m'], fee: FEE.stand, pipe: '9/15 8m' },
+    'ss|AF60F17D11W': { mat: 1130000 + MAT_ADD['6/12 8m'], fee: FEE.stand, pipe: '6/12 8m' },
+    'ss|AF60F19D11W': { mat: 1270000 + MAT_ADD['6/15 8m'], fee: FEE.stand15, pipe: '6/15 8m' },
+    'ss|AF70F17D11W': { mat: 1440000 + MAT_ADD['6/12 8m'], fee: FEE.stand, pipe: '6/12 8m' },
+    'ss|AF70F19D11W': { mat: 1610000 + MAT_ADD['6/15 8m'], fee: FEE.stand15, pipe: '6/15 8m' },
+    /* 삼성 · 스탠드 냉난방 1등급 세트 (판매가 + 배관 자재미) */
+    'ss|AP052CSPFBH1PP': { mat: 2100000 + MAT_ADD['9/15 8m'], fee: FEE.stand, pipe: '9/15 8m' },
+    'ss|AP060CSPFBH1PP': { mat: 2380000 + MAT_ADD['9/15 8m'], fee: FEE.stand, pipe: '9/15 8m' },
+    'ss|AP072CSPFBH1PP': { mat: 2530000 + MAT_ADD['9/15 8m'], fee: FEE.stand, pipe: '9/15 8m' },
+    'ss|AP083CSPFBH1PP': { mat: 2650000 + MAT_ADD['9/15 8m'], fee: FEE.stand, pipe: '9/15 8m' },
+    /* 삼성 · 2in1 (스탠드 단독가 + 벽걸이 추가가 + 2in1 배관 자재미) */
+    'ss|AF60F17D11W + AR60F06D1AQ0': { mat: 1130000 + 200000 + MAT_ADD['2in1'], fee: FEE.multi, pipe: '6/12 8m' },
+    'ss|AF70F17D11W + AR60F06D1AQ0': { mat: 1440000 + 200000 + MAT_ADD['2in1'], fee: FEE.multi, pipe: '6/12 8m' }
   };
 
   var GRADE_RANK = { '1등급': 1, '2등급': 2, '3등급': 3, '4등급': 4, '5등급': 5, '—': 6 };
 
-  var state = { device: 'wall', size: '6', purpose: 'heat', energy: 'value', feats: [], focus: null };
+  var state = { device: 'wall', size: '6', purpose: 'cool', energy: 'value', feats: [], focus: null };
 
   var cmp = document.getElementById('cmp');
   var condText = document.getElementById('condText');
@@ -279,14 +318,34 @@
     return hit;
   }
 
-  /* 같은 조건 모델을 기능 적합도 → 에너지등급 → 평형 순으로 정렬 */
+  /* 같은 조건 모델을 기능 적합도 → 판매가(저가순) → 에너지등급 → 평형 순으로 정렬
+     판매가가 없는 '특가·재고 상담' 모델은 항상 뒤로 보냅니다. */
+  function totalOf(m) { var p = priceOf(m); return p ? p.mat + p.fee : null; }
+
   function rank(list) {
     return list.slice().sort(function (a, b) {
       var ha = featHits(a), hb = featHits(b);
       if (hb !== ha) return hb - ha;
+      var va = totalOf(a), vb = totalOf(b);
+      if (va === null && vb !== null) return 1;
+      if (vb === null && va !== null) return -1;
+      if (va !== null && vb !== null && va !== vb) return va - vb;
       var ga = GRADE_RANK[a.grade] || 6, gb = GRADE_RANK[b.grade] || 6;
       if (ga !== gb) return ga - gb;
       return Math.abs(a.py - sizeTarget()) - Math.abs(b.py - sizeTarget());
+    });
+  }
+
+  /* 카드 순서: 판매가 낮은 순 → 가격 없는 카드 → LG·삼성·캐리어 순 */
+  function orderedBrands() {
+    var order = ['lg', 'ss', 'cr'];
+    return order.map(function (k) { return { k: k, c: candidates(k) }; }).sort(function (x, y) {
+      var vx = x.c.list.length ? totalOf(x.c.list[0]) : null;
+      var vy = y.c.list.length ? totalOf(y.c.list[0]) : null;
+      if (vx === null && vy !== null) return 1;
+      if (vy === null && vx !== null) return -1;
+      if (vx !== null && vy !== null && vx !== vy) return vx - vy;
+      return order.indexOf(x.k) - order.indexOf(y.k);
     });
   }
 
@@ -321,8 +380,8 @@
     }).join('');
   }
 
-  function brandCard(brand) {
-    var c = candidates(brand);
+  function brandCard(brand, c) {
+    c = c || candidates(brand);
     var brandName = isCommercial() ? BRANDS[brand].commercial : BRANDS[brand].name;
 
     if (!c.list.length) {
@@ -403,9 +462,9 @@
     condText.textContent = dev().label + ' · ' + sizeLabel() + ' · '
       + (state.purpose === 'heat' ? '냉난방 겸용' : '냉방 전용') + ' · '
       + (state.energy === 'grade1' ? '1등급' : '가성비(일반)')
-      + (featsLabel.length ? ' · ' + featsLabel.join(', ') : '');
+      + (featsLabel.length ? ' · ' + featsLabel.join(', ') + ' · 기능 우선 · 저가순' : ' · 저가순');
 
-    var html = ['lg', 'ss', 'cr'].map(brandCard).join('');
+    var html = orderedBrands().map(function (x) { return brandCard(x.k, x.c); }).join('');
 
     if (state.device === 'system' && state.purpose === 'cool') {
       html = '<article class="pcard pcard--none" style="grid-column:1/-1">'
@@ -426,7 +485,7 @@
   document.querySelectorAll('.devtype').forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.device = btn.getAttribute('data-device');
-      state.size = DEVICES[state.device].sizes[0].v;
+      state.size = DEVICES[state.device].def || DEVICES[state.device].sizes[0].v;
       state.focus = null;
       renderSizes();
       syncChips();
@@ -472,7 +531,7 @@
   }, true);
 
   if (resetBtn) resetBtn.addEventListener('click', function () {
-    state = { device: 'wall', size: '6', purpose: 'heat', energy: 'value', feats: [], focus: null };
+    state = { device: 'wall', size: '6', purpose: 'cool', energy: 'value', feats: [], focus: null };
     renderSizes();
     syncChips();
     render();
