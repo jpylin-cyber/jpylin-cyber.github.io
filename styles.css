@@ -101,6 +101,26 @@ input, select, textarea { font-family: inherit; }
 .btn--sm { min-height: 48px; padding: 0 16px; font-size: .98rem; border-radius: 12px; }
 .btn .ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
+/* 추가 설치비 계산기 열기 — 눈에 띄는 강조 버튼 */
+.btn--calc {
+  flex-direction: column; gap: 3px;
+  min-height: 70px; padding: 12px 18px;
+  border-color: transparent;
+  background: linear-gradient(132deg, #1e4fa3 0%, #203e70 62%, #142a50 100%);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(30, 79, 163, .3), inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+.btn--calc:hover {
+  background: linear-gradient(132deg, #1b4692 0%, #1a3461 62%, #11203e 100%);
+  box-shadow: 0 18px 36px rgba(30, 79, 163, .36), inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+.btn--calc__main {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-size: 1.1rem; font-weight: 800; letter-spacing: -.01em;
+}
+.btn--calc__main .ico { width: 1.25em; height: 1.25em; }
+.btn--calc__sub { font-size: .85rem; font-weight: 600; color: #d3e2fb; letter-spacing: 0; }
+
 /* ---------------------------------------------------------------- header */
 .hd {
   position: sticky; top: 0; z-index: 70;
@@ -472,12 +492,24 @@ input, select, textarea { font-family: inherit; }
 .check:has(input:checked) { border-color: var(--navy); background: #f2f7ff; color: var(--navy); }
 .devrow__detail .fieldline { min-width: 0; }
 .devrow__detail .input:not(.input--num) { flex: 1 1 120px; min-width: 0; }
+.pipe-note {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .86rem; font-weight: 700; color: var(--navy-700);
+}
+.pipe-note::before {
+  content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--red);
+}
 
 .actions { display: grid; gap: 10px; margin-top: 18px; }
 @media (min-width: 720px) { .actions { grid-template-columns: 1fr 1fr; } }
 .actions .btn { width: 100%; }
 .actions--single { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 720px) { .actions--single { max-width: 420px; } }
+
+/* 계산기 버튼은 넓은 화면에서 가운데에 더 크게 */
+.calc-cta { justify-items: center; }
+@media (min-width: 720px) { .calc-cta { max-width: 560px; margin-inline: auto; } }
 
 /* ---------------------------------------------------------------- cleaning */
 .clean-top { background: linear-gradient(180deg, #f2f8ff 0%, #fff 100%); border-bottom: 1px solid var(--line); }
@@ -713,6 +745,29 @@ body.modal-open { overflow: hidden; }
 .est__total strong { font-size: 1.5rem; color: #fff; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .est__note { font-size: .84rem; color: #a9bdd9; line-height: 1.55; }
 .est__note:empty { display: none; }
+
+/* 예상 금액 안의 '추가 설치비 (계산기)' — 누르면 계산기가 바로 열립니다 */
+.est__row--calc {
+  width: 100%; margin: 0; padding: 10px 12px;
+  border: 1.5px solid rgba(255, 255, 255, .32); border-radius: 12px;
+  background: rgba(255, 255, 255, .1);
+  text-align: left; cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.est__row--calc:hover,
+.est__row--calc:focus-visible { background: rgba(255, 255, 255, .2); border-color: #fff; }
+.est__row-l { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.est__row-go {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 9px; border-radius: 999px;
+  background: #eaf2ff; color: #1e4fa3;
+  font-size: .78rem; font-weight: 800; letter-spacing: .01em; white-space: nowrap;
+}
+
+/* '기타' 주거 형태 직접 입력 */
+.other-wrap { display: block; }
+.other-wrap .input { width: 100%; border-color: var(--navy-100); background: #f7fbff; }
+.other-wrap .input:focus { border-color: var(--navy); background: #fff; }
 
 /* ---------------------------------------------------------------- slim page head */
 .phead--slim { padding: 14px 0 12px; }

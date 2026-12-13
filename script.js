@@ -148,11 +148,34 @@
         $$('.chip[data-val]', el).forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
       }
     });
+    applyOtherInputs();
+  }
+
+  /* 주거 형태 '기타'를 골랐을 때만 직접 입력칸을 보여 줍니다. */
+  function applyOtherInputs() {
+    $$('[data-other-for]').forEach(function (wrap) {
+      var group = document.querySelector('[data-group="' + wrap.getAttribute('data-other-for') + '"]');
+      if (!group) return;
+      var on = !!group.querySelector('.chip[aria-pressed="true"][data-val="기타"]');
+      wrap.hidden = !on;
+      var input = wrap.querySelector('[data-other-input]');
+      if (input) input.disabled = !on;
+    });
   }
 
   /* 페이지별 후처리(총액 계산 등)를 붙일 수 있게 */
   var clockers = [];
   function clock() { clockers.forEach(function (fn) { try { fn(); } catch (err) {} }); }
+
+  /* ------------------------------------------------------------ 예상 배관 길이 최소 5m */
+  var PIPE_MIN = 5;
+  document.addEventListener('blur', function (e) {
+    var el = e.target;
+    if (!el.matches || !el.matches('input[data-pipe]') || el.disabled) return;
+    var raw = String(el.value).trim();
+    var v = parseInt(raw, 10);
+    if (raw === '' || isNaN(v) || v < PIPE_MIN) { el.value = String(PIPE_MIN); fireChange(el); }
+  }, true);
 
   /* ------------------------------------------------------------ '전화번호' 자동 정리 */
   document.addEventListener('blur', function (e) {
