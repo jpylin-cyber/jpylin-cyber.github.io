@@ -1,0 +1,434 @@
+/* ==========================================================================
+   제주 JK 냉난방 — 1. 온라인 몰
+   · 기기 종류(5종) → 평수 → 용도 → 에너지 → 주요 기능 순서로 고르면
+     LG 휘센 / 삼성(무풍·상업용) / 캐리어(에어로·상업용) 모델을 비교합니다.
+   · 모델명은 LG 가정용 단가표, 삼성 단가표, 캐리어 공개 판매 사양 기준입니다.
+   · 가격은 표시하지 않고 '특가·재고 상담'으로 안내합니다.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  var BRANDS = {
+    lg: { name: 'LG 휘센', commercial: 'LG 휘센 상업용' },
+    ss: { name: '삼성 무풍', commercial: '삼성 상업용' },
+    cr: { name: '캐리어 에어로', commercial: '캐리어 상업용' }
+  };
+
+  var FEAT = [
+    { key: 'windfree', label: '무풍(간접바람)' },
+    { key: 'uv', label: 'UV살균' },
+    { key: 'dry', label: '자동건조·열교환기 세척' },
+    { key: 'air', label: '공기청정' },
+    { key: 'ai', label: 'AI 자동제어' },
+    { key: 'smart', label: '스마트폰 제어' },
+    { key: 'quiet', label: '저소음' }
+  ];
+
+  /* 기기별 평수 선택지 (v: 값, py: 매칭 기준 평형) */
+  var DEVICES = {
+    wall: {
+      label: '벽걸이형',
+      sizes: [
+        { v: '6', py: 6 }, { v: '7', py: 7 }, { v: '9', py: 9 },
+        { v: '11', py: 11 }, { v: '13', py: 13 }, { v: '16', py: 16 }
+      ],
+      tol: 1
+    },
+    stand: {
+      label: '스탠드형',
+      sizes: [
+        { v: '15', py: 16 }, { v: '16', py: 16 }, { v: '18', py: 18 },
+        { v: '20', py: 19 }, { v: '23', py: 23 }, { v: '25', py: 25 }
+      ],
+      tol: 2
+    },
+    multi: {
+      label: '2in1 멀티형',
+      sizes: [
+        { v: '16+6', py: 18, label: '16+6평' }, { v: '18+6', py: 18, label: '18+6평' },
+        { v: '20+6', py: 20, label: '20+6평' }, { v: '23+6', py: 23, label: '23+6평' }
+      ],
+      tol: 3
+    },
+    large: {
+      label: '중대형 스탠드',
+      sizes: [
+        { v: '23', py: 23 }, { v: '25', py: 25 }, { v: '30', py: 30 },
+        { v: '36', py: 36 }, { v: '40', py: 40 }, { v: '58', py: 58 }
+      ],
+      tol: 3
+    },
+    system: {
+      label: '시스템에어컨',
+      sizes: [
+        { v: '6', py: 6 }, { v: '9', py: 9 }, { v: '13', py: 13 }, { v: '16', py: 16 },
+        { v: '18', py: 18 }, { v: '23', py: 23 }, { v: '25', py: 25 }, { v: '30', py: 30 },
+        { v: '36', py: 36 }, { v: '40', py: 40 }, { v: '40+', py: 40, label: '40평 이상' }
+      ],
+      tol: 5
+    }
+  };
+
+  /* b: 브랜드, t: 기기, py: 평형, grade: 에너지등급, purpose: heat/cool */
+  var MODELS = [
+    /* ---------------- LG 휘센 · 벽걸이 냉방 */
+    { b: 'lg', t: 'wall', py: 6, code: 'SQ06EZ1WBS', cap: '2.3kW', grade: '5등급', purpose: 'cool', f: [] },
+    { b: 'lg', t: 'wall', py: 6, code: 'SQ06GJ1WFS', cap: '2.3kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai'] },
+    { b: 'lg', t: 'wall', py: 7, code: 'SQ07GS9EES', cap: '2.8kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai'] },
+    { b: 'lg', t: 'wall', py: 7, code: 'SQ07GJ3WES', cap: '2.8kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai', 'uv'] },
+    { b: 'lg', t: 'wall', py: 9, code: 'SQ09GJ1WAS', cap: '3.6kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    { b: 'lg', t: 'wall', py: 11, code: 'SQ11GK1WES', cap: '4.2kW', grade: '1등급', purpose: 'cool', f: ['dry', 'smart', 'ai'] },
+    { b: 'lg', t: 'wall', py: 13, code: 'SQ13GK1WAS', cap: '5.2kW', grade: '2등급', purpose: 'cool', f: ['dry'] },
+    { b: 'lg', t: 'wall', py: 16, code: 'SQ16GK1WAS', cap: '6.5kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    /* ---------------- LG 휘센 · 벽걸이 냉난방 */
+    { b: 'lg', t: 'wall', py: 7, code: 'SW07GJ1WAS', cap: '2.8kW', grade: '4등급', purpose: 'heat', f: ['dry'] },
+    { b: 'lg', t: 'wall', py: 7, code: 'SW07GK1WES', cap: '2.8kW', grade: '1등급', purpose: 'heat', f: ['dry', 'smart', 'ai'] },
+    { b: 'lg', t: 'wall', py: 9, code: 'SW09GK1WAS', cap: '3.6kW', grade: '3등급', purpose: 'heat', f: ['dry'] },
+    { b: 'lg', t: 'wall', py: 9, code: 'SW09FS1EES', cap: '3.6kW', grade: '1등급', purpose: 'heat', f: ['dry', 'smart', 'ai'] },
+    { b: 'lg', t: 'wall', py: 13, code: 'SW13GK1WAS', cap: '5.2kW', grade: '2등급', purpose: 'heat', f: ['dry'] },
+    { b: 'lg', t: 'wall', py: 16, code: 'SW16FK1WBS', cap: '6.5kW', grade: '4등급', purpose: 'heat', f: ['dry'] },
+    /* ---------------- LG 휘센 · 스탠드 */
+    { b: 'lg', t: 'stand', py: 18, code: 'FQ18GU2EA1', sub: '뷰2 공기청정', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['air', 'dry'] },
+    { b: 'lg', t: 'stand', py: 18, code: 'FQ18GC1EA1', sub: '보급형', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    { b: 'lg', t: 'stand', py: 18, code: 'FQ18FV3EE1', cap: '7.2kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
+    { b: 'lg', t: 'stand', py: 22, code: 'FQ22GV3EA1', cap: '8.2kW', grade: '2등급', purpose: 'cool', f: ['uv', 'dry'] },
+    { b: 'lg', t: 'stand', py: 16, code: 'FW16FC1EA1', sub: '냉난방', cap: '16평형', grade: '4등급', purpose: 'heat', f: ['dry'] },
+    { b: 'lg', t: 'stand', py: 18, code: 'FW18EV3EA1', sub: '냉난방', cap: '18평형', grade: '3등급', purpose: 'heat', f: ['dry'] },
+    /* ---------------- LG 휘센 · 2in1 멀티 */
+    { b: 'lg', t: 'multi', py: 18, code: 'FQ18GW1HN2', sub: '스탠드+벽걸이 18+6', cap: '18+6평', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    { b: 'lg', t: 'multi', py: 18, code: 'FQ18GU2EA2', sub: '뷰2 공기청정 18+6', cap: '18+6평', grade: '3등급', purpose: 'cool', f: ['air', 'dry'] },
+    { b: 'lg', t: 'multi', py: 18, code: 'FQ18GU1EA2', sub: '뷰2 18+6', cap: '18+6평', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    /* ---------------- LG 휘센 · 시스템 */
+    { b: 'lg', t: 'system', py: 25, code: 'TW0902A2UR', sub: '4Way', cap: '9.0kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
+    { b: 'lg', t: 'system', py: 40, code: 'TW1452A9UR', sub: '4Way', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
+
+    /* ---------------- 삼성 · 벽걸이 냉방 */
+    { b: 'ss', t: 'wall', py: 6, code: 'AR06D1150HZ', cap: '2.3kW', grade: '5등급', purpose: 'cool', f: [] },
+    { b: 'ss', t: 'wall', py: 7, code: 'AR60F07D12W', cap: '2.8kW', grade: '2등급', purpose: 'cool', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 9, code: 'AR60F09D11W', cap: '3.6kW', grade: '1등급', purpose: 'cool', f: ['windfree', 'dry', 'ai'] },
+    { b: 'ss', t: 'wall', py: 11, code: 'AR60F11D11W', cap: '4.2kW', grade: '1등급', purpose: 'cool', f: ['windfree', 'dry', 'ai'] },
+    { b: 'ss', t: 'wall', py: 13, code: 'AR60F13D12W', cap: '5.2kW', grade: '2등급', purpose: 'cool', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 15, code: 'AR60F15D12W', sub: '16평형', cap: '6.5kW', grade: '3등급', purpose: 'cool', f: ['windfree', 'dry'] },
+    /* ---------------- 삼성 · 벽걸이 냉난방 */
+    { b: 'ss', t: 'wall', py: 7, code: 'AR60F07C12W', cap: '2.8kW', grade: '2등급', purpose: 'heat', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 7, code: 'AR60F07C14W', cap: '2.8kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
+    { b: 'ss', t: 'wall', py: 9, code: 'AR60F09C13W', cap: '3.6kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
+    { b: 'ss', t: 'wall', py: 13, code: 'AR60F13C13W', cap: '5.2kW', grade: '2등급', purpose: 'heat', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'wall', py: 16, code: 'AR60F16C14W', cap: '6.5kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'dry', 'ai'] },
+    /* ---------------- 삼성 · 스탠드 */
+    { b: 'ss', t: 'stand', py: 13, code: 'AP052BAPPBH2', cap: '13평형', grade: '3등급', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'stand', py: 16, code: 'AP060BAPPBH2', cap: '16평형', grade: '—', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'stand', py: 18, code: 'AP072BAPPHH2', cap: '7.2kW', grade: '—', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'stand', py: 23, code: 'AP083BAPPHH2', cap: '8.3kW', grade: '—', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'stand', py: 17, code: 'AF60F17D11W', cap: '17평형', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'stand', py: 19, code: 'AF60F19D11W', cap: '19평형', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'stand', py: 19, code: 'AF90H19D27SS', cap: '7.7kW', grade: '1등급', purpose: 'heat', f: ['uv', 'ai'] },
+    { b: 'ss', t: 'stand', py: 18, code: 'AF80F18D28WS', cap: '7.2kW', grade: '1등급', purpose: 'heat', f: ['windfree', 'air', 'uv', 'ai'] },
+    /* ---------------- 삼성 · 2in1 멀티 (스탠드+벽걸이) */
+    { b: 'ss', t: 'multi', py: 18, code: 'AF60F17D11W + AR60F07D12W', sub: '스탠드+벽걸이 조합', cap: '17+7평', grade: '3등급', purpose: 'heat', f: ['windfree', 'dry'] },
+    { b: 'ss', t: 'multi', py: 18, code: 'AP072BAPPHH2 + AR60F07D12W', sub: '스탠드+벽걸이 조합', cap: '18+7평', grade: '—', purpose: 'cool', f: ['windfree'] },
+    /* ---------------- 삼성 · 시스템 4Way */
+    { b: 'ss', t: 'system', py: 6, code: 'AC023CS1DBC1SY', sub: '4Way', cap: '2.3kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
+    { b: 'ss', t: 'system', py: 13, code: 'AC052CS1DBC1SY', sub: '4Way', cap: '5.2kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
+    { b: 'ss', t: 'system', py: 15, code: 'AC060CS1DBC1SY', sub: '4Way', cap: '6.0kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
+    { b: 'ss', t: 'system', py: 18, code: 'AC072CS1DBC1SY', sub: '4Way', cap: '7.2kW', grade: '1등급', purpose: 'heat', f: ['windfree'] },
+    { b: 'ss', t: 'system', py: 40, code: 'AC145CS4FHH2SY', sub: '4Way 5마력', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
+
+    /* ---------------- 캐리어 에어로 · 벽걸이 냉방 */
+    { b: 'cr', t: 'wall', py: 6, code: 'DARB-0061GAWSD', cap: '2.3kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
+    { b: 'cr', t: 'wall', py: 6, code: 'AARB-0062GDWSD', cap: '2.3kW', grade: '5등급', purpose: 'cool', f: ['dry'] },
+    { b: 'cr', t: 'wall', py: 8, code: 'DARB-0081GAWSD', cap: '3.2kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
+    { b: 'cr', t: 'wall', py: 10, code: 'DARB-0101GAWSD', cap: '4.0kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry'] },
+    { b: 'cr', t: 'wall', py: 16, code: 'DARB-0162GDWSD', cap: '6.5kW', grade: '4등급', purpose: 'cool', f: ['dry'] },
+    /* ---------------- 캐리어 에어로 · 벽걸이 냉난방 */
+    { b: 'cr', t: 'wall', py: 7, code: 'CSV-Q071ET', sub: '냉난방', cap: '2.3kW', grade: '—', purpose: 'heat', f: ['ai'] },
+    /* ---------------- 캐리어 에어로 · 스탠드 */
+    { b: 'cr', t: 'stand', py: 16, code: 'EASB-0161RHAMD', cap: '6.5kW', grade: '1등급', purpose: 'cool', f: ['ai', 'dry', 'smart'] },
+    { b: 'cr', t: 'stand', py: 18, code: 'EASB-0181RAAMD', cap: '7.2kW', grade: '—', purpose: 'cool', f: ['dry'] },
+    { b: 'cr', t: 'stand', py: 18, code: 'EASB-0183XAWMD', cap: '7.2kW', grade: '3등급', purpose: 'cool', f: ['dry'] },
+    { b: 'cr', t: 'stand', py: 23, code: 'EASB-0231RAAMD', cap: '8.3kW', grade: '—', purpose: 'cool', f: ['dry'] },
+    { b: 'cr', t: 'stand', py: 16, code: 'RSQC161AAWWSD', sub: '냉난방', cap: '16평형', grade: '—', purpose: 'heat', f: ['dry'] },
+    /* ---------------- 캐리어 · 시스템 */
+    { b: 'cr', t: 'system', py: 9, code: 'DACP-0091GAWSD', sub: '1Way', cap: '9평형', grade: '5등급', purpose: 'heat', f: [] },
+    { b: 'cr', t: 'system', py: 36, code: 'CTV-Q1303FX', sub: '4Way', cap: '13.0kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
+    { b: 'cr', t: 'system', py: 40, code: 'CTV-Q1453FX', sub: '4Way', cap: '14.5kW', grade: '1등급', purpose: 'heat', f: ['ai'] },
+    { b: 'cr', t: 'system', py: 40, code: 'DATQ-1451GAWSX', sub: '4Way', cap: '14.5kW', grade: '5등급', purpose: 'heat', f: [] },
+
+    /* ---------------- 중대형 스탠드 (상업용) */
+    { b: 'ss', t: 'large', py: 23, code: 'AP083BAPPHH2', sub: '상업용 스탠드', cap: '8.3kW', grade: '—', purpose: 'cool', f: ['windfree'] },
+    { b: 'ss', t: 'large', py: 40, code: 'AP145BAPPHH2', sub: '상업용 스탠드', cap: '14.5kW', grade: '—', purpose: 'cool', f: ['windfree'] },
+    { b: 'cr', t: 'large', py: 23, code: 'EASB-0231RAAMD', sub: '상업용 스탠드', cap: '8.3kW', grade: '—', purpose: 'cool', f: ['dry'] }
+  ];
+
+  var GRADE_RANK = { '1등급': 1, '2등급': 2, '3등급': 3, '4등급': 4, '5등급': 5, '—': 6 };
+
+  var state = { device: 'wall', size: '6', purpose: 'heat', energy: 'value', feats: [], focus: null };
+
+  var cmp = document.getElementById('cmp');
+  var condText = document.getElementById('condText');
+  var sizeChips = document.getElementById('sizeChips');
+  var sizeHint = document.getElementById('sizeHint');
+  var resetBtn = document.getElementById('resetBtn');
+  if (!cmp) return;
+
+  function dev() { return DEVICES[state.device]; }
+  function won(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+
+  function sizeLabel() {
+    var hit = dev().sizes.filter(function (s) { return s.v === state.size; })[0];
+    if (!hit) return state.size + '평';
+    return hit.label || hit.v + '평';
+  }
+
+  function sizeTarget() {
+    var hit = dev().sizes.filter(function (s) { return s.v === state.size; })[0];
+    return hit ? hit.py : 0;
+  }
+
+  function isCommercial() { return state.device === 'large' || state.device === 'system'; }
+
+  function sizeMatch(m) {
+    var target = sizeTarget();
+    if (state.size === '40+') return m.py >= 40;
+    return Math.abs(m.py - target) <= dev().tol;
+  }
+
+  function featHits(m) {
+    var hit = 0;
+    state.feats.forEach(function (f) { if (m.f.indexOf(f) > -1) hit += 1; });
+    return hit;
+  }
+
+  /* 같은 조건 모델을 기능 적합도 → 에너지등급 → 평형 순으로 정렬 */
+  function rank(list) {
+    return list.slice().sort(function (a, b) {
+      var ha = featHits(a), hb = featHits(b);
+      if (hb !== ha) return hb - ha;
+      var ga = GRADE_RANK[a.grade] || 6, gb = GRADE_RANK[b.grade] || 6;
+      if (ga !== gb) return ga - gb;
+      return Math.abs(a.py - sizeTarget()) - Math.abs(b.py - sizeTarget());
+    });
+  }
+
+  function poolFor(brand) {
+    return MODELS.filter(function (m) {
+      return m.b === brand && m.t === state.device && m.purpose === state.purpose;
+    });
+  }
+
+  function candidates(brand) {
+    var pool = poolFor(brand).filter(sizeMatch);
+    if (!pool.length) return { list: [], energyMiss: false };
+    var energyMiss = false;
+    if (state.energy === 'grade1') {
+      var g1 = pool.filter(function (m) { return m.grade === '1등급'; });
+      if (g1.length) pool = g1; else energyMiss = true;
+    } else {
+      var val = pool.filter(function (m) { return m.grade !== '1등급'; });
+      if (val.length) pool = val;
+    }
+    return { list: rank(pool), energyMiss: energyMiss };
+  }
+
+  function featChips(m) {
+    return FEAT.map(function (f) {
+      var has = m.f.indexOf(f.key) > -1;
+      var req = state.feats.indexOf(f.key) > -1;
+      var cls = 'feat';
+      if (req && has) cls += ' feat--req';
+      else if (has) cls += ' feat--on';
+      return '<span class="' + cls + '">' + f.label + '</span>';
+    }).join('');
+  }
+
+  function brandCard(brand) {
+    var c = candidates(brand);
+    var brandName = isCommercial() ? BRANDS[brand].commercial : BRANDS[brand].name;
+
+    if (!c.list.length) {
+      return '<article class="pcard pcard--none">'
+        + '<div class="pcard__brand"><strong>' + brandName + '</strong><span class="pcard__badge">재고 상담</span></div>'
+        + '<p class="pcard__none"><strong>' + sizeLabel() + ' · ' + (state.purpose === 'heat' ? '냉난방 겸용' : '냉방 전용') + '</strong><br>'
+        + '이 조건의 모델은 재고 상담으로 안내드립니다. 기기·평수에 맞는 모델을 확인해 견적드립니다.</p>'
+        + '<button type="button" class="btn btn--line btn--sm btn--block" data-inquiry>특가·재고 상담</button>'
+        + '</article>';
+    }
+
+    var best = c.list[0];
+    var alts = c.list.slice(1, 3).map(function (m) { return m.code; });
+    var hit = featHits(best);
+    var badge = state.feats.length
+      ? '<span class="pcard__badge' + (hit === state.feats.length ? ' pcard__badge--hit' : '') + '">요청 기능 ' + hit + '/' + state.feats.length + '</span>'
+      : '<span class="pcard__badge">추천</span>';
+
+    var specs = '<span>' + best.cap + '</span><span>' + (best.grade === '—' ? '등급 미표기' : best.grade) + '</span>';
+    if (c.energyMiss && state.energy === 'grade1') specs += '<span>1등급은 상담</span>';
+
+    return '<article class="pcard">'
+      + '<div class="pcard__brand"><strong>' + brandName + '</strong>' + badge + '</div>'
+      + '<div class="pcard__code">' + best.code + (best.sub ? '<small>' + best.sub + '</small>' : '') + '</div>'
+      + '<div class="pcard__specs">' + specs + '</div>'
+      + '<div class="feats">' + featChips(best) + '</div>'
+      + '<p class="pcard__price">특가 · 재고 상담<small>설치 포함 맞춤 견적</small></p>'
+      + (alts.length ? '<p class="pcard__alt">같은 조건 다른 모델: ' + alts.join(' · ') + '</p>' : '')
+      + '<button type="button" class="btn btn--navy btn--sm btn--block" data-inquiry data-model="' + brand + '|' + best.code + '">이 모델 상담</button>'
+      + '</article>';
+  }
+
+  /* ------------------------------------------------ 평수 칩 (기기별) */
+  function renderSizes() {
+    var d = dev();
+    sizeChips.innerHTML = d.sizes.map(function (s) {
+      var label = s.label || s.v + '평';
+      return '<button type="button" class="chip" data-size="' + s.v + '" aria-pressed="' + (s.v === state.size ? 'true' : 'false') + '">' + label + '</button>';
+    }).join('');
+    if (sizeHint) {
+      sizeHint.textContent = state.device === 'multi'
+        ? '거실 평수 + 방 6평 기준입니다'
+        : (state.device === 'system' ? '실내기 한 대 기준 냉방면적입니다' : '실 사용 면적 기준입니다');
+    }
+  }
+
+  function syncChips() {
+    document.querySelectorAll('.devtype').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-device') === state.device ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(sizeChips.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-size') === state.size ? 'true' : 'false');
+    });
+    var pg = document.querySelector('[data-group="purpose"]');
+    if (pg) Array.prototype.forEach.call(pg.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-val') === state.purpose ? 'true' : 'false');
+    });
+    var eg = document.querySelector('[data-group="energy"]');
+    if (eg) Array.prototype.forEach.call(eg.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-val') === state.energy ? 'true' : 'false');
+    });
+    var fg = document.querySelector('[data-group="feat"]');
+    if (fg) Array.prototype.forEach.call(fg.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', state.feats.indexOf(c.getAttribute('data-val')) > -1 ? 'true' : 'false');
+    });
+  }
+
+  function render() {
+    var featsLabel = state.feats.map(function (k) {
+      var f = FEAT.filter(function (x) { return x.key === k; })[0];
+      return f ? f.label : k;
+    });
+    condText.textContent = dev().label + ' · ' + sizeLabel() + ' · '
+      + (state.purpose === 'heat' ? '냉난방 겸용' : '냉방 전용') + ' · '
+      + (state.energy === 'grade1' ? '1등급' : '가성비(일반)')
+      + (featsLabel.length ? ' · ' + featsLabel.join(', ') : '');
+
+    var html = ['lg', 'ss', 'cr'].map(brandCard).join('');
+
+    if (state.device === 'system' && state.purpose === 'cool') {
+      html = '<article class="pcard pcard--none" style="grid-column:1/-1">'
+        + '<div class="pcard__brand"><strong>시스템에어컨</strong></div>'
+        + '<p class="pcard__none"><strong>시스템에어컨은 냉난방 겸용으로 안내드립니다.</strong><br>용도를 냉난방 겸용으로 바꾸시면 3사 모델을 비교해 드립니다.</p>'
+        + '<button type="button" class="btn btn--line btn--sm btn--block" data-inquiry>시스템 상담</button></article>';
+    } else if (state.device === 'multi' && state.purpose === 'heat' && state.size !== '18+6') {
+      html = '<article class="pcard pcard--none" style="grid-column:1/-1">'
+        + '<div class="pcard__brand"><strong>2in1 멀티형</strong></div>'
+        + '<p class="pcard__none"><strong>2in1 멀티형은 18+6평 구성으로 안내드립니다.</strong><br>실외기 1대에 스탠드와 벽걸이를 연결하는 방식이라, 구성별 재고와 견적을 상담으로 맞춰 드립니다.</p>'
+        + '<button type="button" class="btn btn--line btn--sm btn--block" data-inquiry>구성 상담</button></article>';
+    }
+
+    cmp.innerHTML = html;
+  }
+
+  /* ------------------------------------------------ events */
+  document.querySelectorAll('.devtype').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.device = btn.getAttribute('data-device');
+      state.size = DEVICES[state.device].sizes[0].v;
+      state.focus = null;
+      renderSizes();
+      syncChips();
+      render();
+    });
+  });
+
+  sizeChips.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip[data-size]');
+    if (!chip) return;
+    state.size = chip.getAttribute('data-size');
+    state.focus = null;
+    syncChips();
+    render();
+  });
+
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip[data-val]');
+    if (!chip) return;
+    var group = chip.closest('[data-group]');
+    if (!group) return;
+    var g = group.getAttribute('data-group');
+    var val = chip.getAttribute('data-val');
+    if (g === 'purpose') state.purpose = val;
+    else if (g === 'energy') state.energy = val;
+    else if (g === 'feat') {
+      var i = state.feats.indexOf(val);
+      if (i > -1) state.feats.splice(i, 1);
+      else state.feats.push(val);
+    } else {
+      return;
+    }
+    state.focus = null;
+    syncChips();
+    render();
+  });
+
+  cmp && document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-model]');
+    if (!btn) return;
+    var parts = btn.getAttribute('data-model').split('|');
+    state.focus = { brand: parts[0], code: parts[1] };
+  }, true);
+
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    state = { device: 'wall', size: '6', purpose: 'heat', energy: 'value', feats: [], focus: null };
+    renderSizes();
+    syncChips();
+    render();
+  });
+
+  /* ------------------------------------------------ 상담 팝업에 넘길 요약 */
+  function currentRecos() {
+    var out = {};
+    ['lg', 'ss', 'cr'].forEach(function (k) {
+      var c = candidates(k);
+      if (c.list.length) out[k] = c.list[0];
+    });
+    return out;
+  }
+
+  window.JK_SUMMARY = function () {
+    var featsLabel = state.feats.map(function (k) {
+      var f = FEAT.filter(function (x) { return x.key === k; })[0];
+      return f ? f.label : k;
+    });
+    var rows = [
+      { k: '기기 종류', v: dev().label },
+      { k: '평수', v: sizeLabel() },
+      { k: '용도', v: state.purpose === 'heat' ? '냉난방 겸용' : '냉방 전용' },
+      { k: '에너지', v: state.energy === 'grade1' ? '1등급' : '가성비(일반)' },
+      { k: '주요 기능', v: featsLabel.length ? featsLabel.join(', ') : '요청 없음' }
+    ];
+
+    if (state.focus) {
+      var m = MODELS.filter(function (x) { return x.b === state.focus.brand && x.code === state.focus.code; })[0];
+      rows.push({ k: '상담 모델', v: BRANDS[state.focus.brand].name + ' ' + state.focus.code + (m ? ' (' + m.cap + ')' : '') });
+    } else {
+      var recos = currentRecos();
+      var line = Object.keys(recos).map(function (k) { return BRANDS[k].name + ' ' + recos[k].code; }).join(' / ');
+      rows.push({ k: '추천 모델', v: line || '조건에 맞는 모델을 특가·재고 상담으로 안내' });
+    }
+    return { page: '1. 온라인 몰', rows: rows };
+  };
+
+  renderSizes();
+  syncChips();
+  render();
+})();

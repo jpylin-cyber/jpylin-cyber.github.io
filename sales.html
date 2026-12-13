@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. 온라인 몰 | 제주 JK 냉난방</title>
+<meta name="description" content="LG·삼성·캐리어 에어컨·냉난방기 판매와 신규 설치. 기기 종류와 평수·용도·에너지 등급·기능을 고르면 3사 모델을 비교해 추천합니다. 제주 전 지역 방문. 010-5234-0525.">
+<meta name="theme-color" content="#203e70">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1. 온라인 몰 | 제주 JK 냉난방">
+<meta property="og:description" content="LG·삼성·캐리어 전 제품 판매 및 신규 설치. 조건을 고르면 3사 모델을 비교해 드립니다.">
+<meta property="og:image" content="assets/og-image.jpg">
+<link rel="icon" href="assets/jk-logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="calc.css">
+</head>
+<body class="page-sales">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap hd__in">
+    <a class="hd__brand" href="index.html" aria-label="제주 JK 냉난방 홈">
+      <img class="hd__mark-img" src="assets/jk-logo.png" alt="제주 JK 냉난방 로고" width="38" height="38">
+      <span class="hd__name">제주 JK 냉난방</span>
+    </a>
+    <nav class="hd__nav" aria-label="주 메뉴">
+      <a href="sales.html" aria-current="page">1. 온라인 몰</a>
+      <a href="install-move.html">2. 이전 설치</a>
+      <a href="cleaning.html">3. 세척</a>
+    </nav>
+    <button class="hd__cta" type="button" data-inquiry>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 5.5h16v11H9.5l-5.5 4z"/></svg>
+      상담 신청하기
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="phead phead--slim">
+    <div class="wrap">
+      <h1 class="sr-only">LG · 삼성 · 캐리어 전 제품 판매 및 신규 설치</h1>
+      <p class="lead">기기 종류부터 차례로 골라 주세요. 고르신 조건에 맞춰 3사 모델을 바로 비교해 드립니다.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="sr-only">기기 종류와 조건 선택</h2>
+
+      <div class="step">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">1</span>
+          <span class="step__t">기기 종류</span>
+          <span class="step__hint">하나를 선택해 주세요</span>
+        </div>
+        <div class="devtypes devtypes--5" role="group" aria-label="기기 종류">
+          <button type="button" class="devtype" data-device="wall" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="7" rx="2.2"/><path d="M6 15.5c0 1.7 1.2 3 2.8 3M12 15c1.4 0 2.5 1.1 2.5 2.5S13.4 20 12 20M18 15.5v2"/></svg>
+            벽걸이형
+          </button>
+          <button type="button" class="devtype" data-device="stand" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="16" rx="3"/><path d="M9.5 6.5h5M9.5 9.5h5M8.5 18.5h7l.8 3H7.7z"/></svg>
+            스탠드형
+          </button>
+          <button type="button" class="devtype" data-device="multi" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="8" height="5" rx="1.6"/><rect x="13.5" y="3.5" width="8" height="5" rx="1.6"/><rect x="7" y="12" width="10" height="8" rx="2"/><path d="M10 16h4"/></svg>
+            2in1 멀티형
+          </button>
+          <button type="button" class="devtype" data-device="large" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="16" rx="3.2"/><path d="M8 6.5h8M8 10h8M7 18.5h10l.8 3H6.2z"/></svg>
+            중대형 스탠드
+          </button>
+          <button type="button" class="devtype" data-device="system" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="7" rx="1.6"/><path d="M6.5 16.5v2M12 16.5v2M17.5 16.5v2M6 9h12"/></svg>
+            시스템에어컨
+          </button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">2</span>
+          <span class="step__t">평수</span>
+          <span class="step__hint" id="sizeHint">기기 종류에 맞는 평수를 보여드립니다</span>
+        </div>
+        <div class="chips" id="sizeChips" role="group" aria-label="평수"></div>
+      </div>
+
+      <div class="step">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">3</span>
+          <span class="step__t">용도</span>
+        </div>
+        <div class="chips" data-group="purpose" role="group" aria-label="용도">
+          <button type="button" class="chip" data-val="heat" aria-pressed="true">냉난방 겸용</button>
+          <button type="button" class="chip" data-val="cool" aria-pressed="false">냉방 전용</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">4</span>
+          <span class="step__t">에너지</span>
+        </div>
+        <div class="chips" data-group="energy" role="group" aria-label="에너지 등급">
+          <button type="button" class="chip" data-val="grade1" aria-pressed="false">1등급</button>
+          <button type="button" class="chip" data-val="value" aria-pressed="true">가성비(일반)</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">5</span>
+          <span class="step__t">주요 기능</span>
+          <span class="step__hint">여러 개 선택 가능 · 없으면 넘어가세요</span>
+        </div>
+        <div class="chips" data-group="feat" data-multi role="group" aria-label="주요 기능">
+          <button type="button" class="chip chip--red" data-val="windfree" aria-pressed="false">무풍(간접바람)</button>
+          <button type="button" class="chip chip--red" data-val="uv" aria-pressed="false">UV살균</button>
+          <button type="button" class="chip chip--red" data-val="dry" aria-pressed="false">자동건조·열교환기 세척</button>
+          <button type="button" class="chip chip--red" data-val="air" aria-pressed="false">공기청정</button>
+          <button type="button" class="chip chip--red" data-val="ai" aria-pressed="false">AI 자동제어</button>
+          <button type="button" class="chip chip--red" data-val="smart" aria-pressed="false">스마트폰 제어</button>
+          <button type="button" class="chip chip--red" data-val="quiet" aria-pressed="false">저소음</button>
+        </div>
+      </div>
+
+      <div class="conds">
+        <span>선택 조건</span>
+        <strong id="condText">벽걸이형 · 6평 · 냉난방 겸용 · 가성비(일반)</strong>
+        <button type="button" class="reset" id="resetBtn">초기화</button>
+      </div>
+
+      <div class="cmp" id="cmp" aria-live="polite"></div>
+
+      <p class="note mt-14">표시 금액은 없습니다. 모델·재고·설치 조건에 따라 달라지므로 <strong>특가·재고 상담</strong>으로 안내드립니다. 설치까지 포함한 맞춤 견적으로 확정해 드립니다.</p>
+      <p class="note">2in1 멀티형은 실외기 1대에 스탠드와 벽걸이를 연결하는 구성으로, 조합과 재고에 따라 견적이 달라집니다.</p>
+
+      <div class="actions actions--single">
+        <button type="button" class="btn btn--line btn--lg" data-calc-open>
+          🧮 신규 추가 설치비 계산기 열기
+        </button>
+      </div>
+      <p class="note mt-10">상단의 <strong>상담 신청하기</strong>를 누르시면 지금 고르신 조건이 그대로 담겨 접수됩니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <strong>제주 JK 냉난방</strong>
+    <p>사업자등록번호 425-05-03477</p>
+    <p class="ft__line">
+      <a href="tel:01052340525">010-5234-0525</a>
+      <a href="mailto:jpylin@naver.com">jpylin@naver.com</a>
+    </p>
+    <p class="ft__copy">© <span data-year>2026</span> 제주 JK 냉난방. 표기 단가는 현장 상황에 따라 조정될 수 있습니다.</p>
+  </div>
+</footer>
+
+<div class="calc" data-calc="new" role="dialog" aria-modal="true" aria-labelledby="calcTitle" hidden></div>
+
+<script src="script.js"></script>
+<script src="sales.js"></script>
+<script src="calculator.js"></script>
+</body>
+</html>

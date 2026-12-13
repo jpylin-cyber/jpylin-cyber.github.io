@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. 이전 설치 | 제주 JK 냉난방</title>
+<meta name="description" content="에어컨 이전 설치 견적과 상담 접수. 기기 종류·수량과 철거·설치 장소, 사다리차·스카이차 사용 여부를 고르면 예상 비용이 바로 계산됩니다. 제주 전 지역 방문. 010-5234-0525.">
+<meta name="theme-color" content="#203e70">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2. 이전 설치 | 제주 JK 냉난방">
+<meta property="og:description" content="철거부터 안전 운반, 꼼꼼한 재설치까지. 현장 조건을 고르면 예상 비용이 계산됩니다.">
+<meta property="og:image" content="assets/og-image.jpg">
+<link rel="icon" href="assets/jk-logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="calc.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="hd">
+  <div class="wrap hd__in">
+    <a class="hd__brand" href="index.html" aria-label="제주 JK 냉난방 홈">
+      <img class="hd__mark-img" src="assets/jk-logo.png" alt="제주 JK 냉난방 로고" width="38" height="38">
+      <span class="hd__name">제주 JK 냉난방</span>
+    </a>
+    <nav class="hd__nav" aria-label="주 메뉴">
+      <a href="sales.html">1. 온라인 몰</a>
+      <a href="install-move.html" aria-current="page">2. 이전 설치</a>
+      <a href="cleaning.html">3. 세척</a>
+    </nav>
+    <button class="hd__cta" type="button" data-inquiry>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 5.5h16v11H9.5l-5.5 4z"/></svg>
+      상담 신청하기
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="phead phead--slim">
+    <div class="wrap">
+      <h1 class="sr-only">에어컨 이전 설치 견적 및 상담 접수</h1>
+      <p class="lead">철거부터 안전 운반, 꼼꼼한 재설치까지 현장 맞춤으로 진행합니다.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="block">
+        <h2 class="block__h"><span class="n">1</span>기기 및 수량 선택</h2>
+        <p class="note" style="margin:-4px 0 12px">기기를 선택하시면 평수·모델명·사진·배관 길이를 적을 수 있습니다. 모르시면 체크해 주세요.</p>
+
+        <div class="devrows">
+          <div class="devrow" data-row data-kind="벽걸이">
+            <div class="devrow__top">
+              <div>
+                <span class="devrow__name">벽걸이</span>
+                <span class="devrow__price">12만~16만</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-step="down" aria-label="벽걸이 수량 줄이기">−</button>
+                <input class="stepper__input" data-qty type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="벽걸이 수량">
+                <button type="button" class="stepper__btn" data-step="up" aria-label="벽걸이 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="devrow__detail js-detail" hidden>
+              <div class="field">
+                <span class="field__t">평수</span>
+                <div class="fieldline"><input class="input input--num" type="number" inputmode="numeric" min="1" max="100" data-py placeholder="0"><span class="unit">평</span></div>
+              </div>
+              <div class="field">
+                <span class="field__t">모델명</span>
+                <div class="fieldline">
+                  <input class="input" type="text" data-model placeholder="예: SQ07GJ1WES" autocomplete="off">
+                  <label class="check"><input type="checkbox" data-unknown="[data-model]">알지 못함</label>
+                </div>
+              </div>
+              <div class="field field--wide">
+                <span class="field__t">사진 첨부</span>
+                <div class="filebox">
+                  <label class="filebox__pick">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7L17 7.5h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                    사진 선택 (여러 장 가능)
+                    <input type="file" accept="image/*" multiple data-photo data-photo-label="벽걸이">
+                  </label>
+                  <span class="filebox__hint">실내기·실외기 사진이 있으면 첨부해 주세요. 없어도 접수됩니다.</span>
+                  <div class="thumbs" data-thumbs></div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__t">예상 배관 길이</span>
+                <div class="fieldline">
+                  <input class="input input--num" type="number" inputmode="numeric" min="0" max="200" data-pipe placeholder="0"><span class="unit">m</span>
+                  <label class="check"><input type="checkbox" data-unknown="[data-pipe]">잘 모르겠음</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="devrow" data-row data-kind="스탠드">
+            <div class="devrow__top">
+              <div>
+                <span class="devrow__name">스탠드</span>
+                <span class="devrow__price">16만~20만</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-step="down" aria-label="스탠드 수량 줄이기">−</button>
+                <input class="stepper__input" data-qty type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="스탠드 수량">
+                <button type="button" class="stepper__btn" data-step="up" aria-label="스탠드 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="devrow__detail js-detail" hidden>
+              <div class="field">
+                <span class="field__t">평수</span>
+                <div class="fieldline"><input class="input input--num" type="number" inputmode="numeric" min="1" max="100" data-py placeholder="0"><span class="unit">평</span></div>
+              </div>
+              <div class="field">
+                <span class="field__t">모델명</span>
+                <div class="fieldline">
+                  <input class="input" type="text" data-model placeholder="예: FQ18GC1EA1" autocomplete="off">
+                  <label class="check"><input type="checkbox" data-unknown="[data-model]">알지 못함</label>
+                </div>
+              </div>
+              <div class="field field--wide">
+                <span class="field__t">사진 첨부</span>
+                <div class="filebox">
+                  <label class="filebox__pick">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7L17 7.5h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                    사진 선택 (여러 장 가능)
+                    <input type="file" accept="image/*" multiple data-photo data-photo-label="스탠드">
+                  </label>
+                  <span class="filebox__hint">실내기·실외기 사진이 있으면 첨부해 주세요. 없어도 접수됩니다.</span>
+                  <div class="thumbs" data-thumbs></div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__t">예상 배관 길이</span>
+                <div class="fieldline">
+                  <input class="input input--num" type="number" inputmode="numeric" min="0" max="200" data-pipe placeholder="0"><span class="unit">m</span>
+                  <label class="check"><input type="checkbox" data-unknown="[data-pipe]">잘 모르겠음</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="devrow" data-row data-kind="2in1 멀티">
+            <div class="devrow__top">
+              <div>
+                <span class="devrow__name">2in1 멀티</span>
+                <span class="devrow__price">25만~30만</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-step="down" aria-label="2in1 멀티 수량 줄이기">−</button>
+                <input class="stepper__input" data-qty type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="2in1 멀티 수량">
+                <button type="button" class="stepper__btn" data-step="up" aria-label="2in1 멀티 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="devrow__detail js-detail" hidden>
+              <div class="field">
+                <span class="field__t">평수</span>
+                <div class="fieldline"><input class="input input--num" type="number" inputmode="numeric" min="1" max="100" data-py placeholder="0"><span class="unit">평</span></div>
+              </div>
+              <div class="field">
+                <span class="field__t">모델명</span>
+                <div class="fieldline">
+                  <input class="input" type="text" data-model placeholder="예: FQ18GU1EA2" autocomplete="off">
+                  <label class="check"><input type="checkbox" data-unknown="[data-model]">알지 못함</label>
+                </div>
+              </div>
+              <div class="field field--wide">
+                <span class="field__t">사진 첨부</span>
+                <div class="filebox">
+                  <label class="filebox__pick">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7L17 7.5h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                    사진 선택 (여러 장 가능)
+                    <input type="file" accept="image/*" multiple data-photo data-photo-label="2in1 멀티">
+                  </label>
+                  <span class="filebox__hint">실내기·실외기 사진이 있으면 첨부해 주세요. 없어도 접수됩니다.</span>
+                  <div class="thumbs" data-thumbs></div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__t">예상 배관 길이</span>
+                <div class="fieldline">
+                  <input class="input input--num" type="number" inputmode="numeric" min="0" max="200" data-pipe placeholder="0"><span class="unit">m</span>
+                  <label class="check"><input type="checkbox" data-unknown="[data-pipe]">잘 모르겠음</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="devrow" data-row data-kind="중대형 스탠드">
+            <div class="devrow__top">
+              <div>
+                <span class="devrow__name">중대형 스탠드</span>
+                <span class="devrow__price">현장 별도 견적</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-step="down" aria-label="중대형 스탠드 수량 줄이기">−</button>
+                <input class="stepper__input" data-qty type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="중대형 스탠드 수량">
+                <button type="button" class="stepper__btn" data-step="up" aria-label="중대형 스탠드 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="devrow__detail js-detail" hidden>
+              <div class="field">
+                <span class="field__t">평수</span>
+                <div class="fieldline"><input class="input input--num" type="number" inputmode="numeric" min="1" max="200" data-py placeholder="0"><span class="unit">평</span></div>
+              </div>
+              <div class="field">
+                <span class="field__t">모델명</span>
+                <div class="fieldline">
+                  <input class="input" type="text" data-model placeholder="예: AP083BAPPHH2" autocomplete="off">
+                  <label class="check"><input type="checkbox" data-unknown="[data-model]">알지 못함</label>
+                </div>
+              </div>
+              <div class="field field--wide">
+                <span class="field__t">사진 첨부</span>
+                <div class="filebox">
+                  <label class="filebox__pick">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7L17 7.5h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                    사진 선택 (여러 장 가능)
+                    <input type="file" accept="image/*" multiple data-photo data-photo-label="중대형 스탠드">
+                  </label>
+                  <span class="filebox__hint">실내기·실외기 사진이 있으면 첨부해 주세요. 없어도 접수됩니다.</span>
+                  <div class="thumbs" data-thumbs></div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__t">예상 배관 길이</span>
+                <div class="fieldline">
+                  <input class="input input--num" type="number" inputmode="numeric" min="0" max="200" data-pipe placeholder="0"><span class="unit">m</span>
+                  <label class="check"><input type="checkbox" data-unknown="[data-pipe]">잘 모르겠음</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="devrow" data-row data-kind="시스템">
+            <div class="devrow__top">
+              <div>
+                <span class="devrow__name">시스템</span>
+                <span class="devrow__price">현장 별도 견적</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-step="down" aria-label="시스템 수량 줄이기">−</button>
+                <input class="stepper__input" data-qty type="number" inputmode="numeric" min="0" max="30" value="0" aria-label="시스템 수량">
+                <button type="button" class="stepper__btn" data-step="up" aria-label="시스템 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="devrow__detail js-detail" hidden>
+              <div class="field">
+                <span class="field__t">평수</span>
+                <div class="fieldline"><input class="input input--num" type="number" inputmode="numeric" min="1" max="200" data-py placeholder="0"><span class="unit">평</span></div>
+              </div>
+              <div class="field">
+                <span class="field__t">모델명</span>
+                <div class="fieldline">
+                  <input class="input" type="text" data-model placeholder="예: TW1452A9UR" autocomplete="off">
+                  <label class="check"><input type="checkbox" data-unknown="[data-model]">알지 못함</label>
+                </div>
+              </div>
+              <div class="field field--wide">
+                <span class="field__t">사진 첨부</span>
+                <div class="filebox">
+                  <label class="filebox__pick">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7L17 7.5h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                    사진 선택 (여러 장 가능)
+                    <input type="file" accept="image/*" multiple data-photo data-photo-label="시스템">
+                  </label>
+                  <span class="filebox__hint">실내기·실외기 사진이 있으면 첨부해 주세요. 없어도 접수됩니다.</span>
+                  <div class="thumbs" data-thumbs></div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__t">예상 배관 길이</span>
+                <div class="fieldline">
+                  <input class="input input--num" type="number" inputmode="numeric" min="0" max="200" data-pipe placeholder="0"><span class="unit">m</span>
+                  <label class="check"><input type="checkbox" data-unknown="[data-pipe]">잘 모르겠음</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="note mt-10">(배관 및 각종 부자재 비용 추가, 고소장비 별도 결제)</p>
+      </div>
+
+      <div class="block">
+        <h2 class="block__h"><span class="n">2</span>철거 장소</h2>
+        <div class="fields">
+          <div class="field" data-group="out-type" data-required>
+            <span class="field__t">주거 형태</span>
+            <div class="chips" role="group" aria-label="철거 장소 주거 형태">
+              <button type="button" class="chip" data-val="아파트" aria-pressed="false">아파트</button>
+              <button type="button" class="chip" data-val="빌라/다세대" aria-pressed="false">빌라/다세대</button>
+              <button type="button" class="chip" data-val="단독주택" aria-pressed="false">단독주택</button>
+              <button type="button" class="chip" data-val="상가/사무실" aria-pressed="false">상가/사무실</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field__t">층수</span>
+            <div class="fieldline"><input class="input input--num" type="number" inputmode="numeric" min="1" max="80" data-out-floor value="1" placeholder="1"><span class="unit">층</span></div>
+          </div>
+          <div class="field" data-group="out-elev" data-required>
+            <span class="field__t">엘리베이터</span>
+            <div class="chips" role="group" aria-label="철거 장소 엘리베이터">
+              <button type="button" class="chip" data-val="있음" aria-pressed="false">있음</button>
+              <button type="button" class="chip" data-val="없음" aria-pressed="true">없음</button>
+            </div>
+          </div>
+          <div class="field" data-group="out-pipe" data-required>
+            <span class="field__t">배관</span>
+            <div class="chips" role="group" aria-label="철거 장소 배관">
+              <button type="button" class="chip" data-val="일반 노출" aria-pressed="true">일반 노출</button>
+              <button type="button" class="chip" data-val="매립 배관" aria-pressed="false">매립 배관</button>
+            </div>
+          </div>
+          <div class="field" data-group="out-lift" data-required>
+            <span class="field__t">사다리차 · 스카이차</span>
+            <div class="chips" role="group" aria-label="철거 장소 사다리차·스카이차">
+              <button type="button" class="chip" data-val="none" aria-pressed="true">필요 없음</button>
+              <button type="button" class="chip" data-val="ladder" aria-pressed="false">사다리차</button>
+              <button type="button" class="chip" data-val="sky" aria-pressed="false">스카이차</button>
+            </div>
+          </div>
+          <div class="field" data-show-when="out-lift:ladder" hidden>
+            <span class="field__t">사다리차 사용 시간</span>
+            <div class="chips" data-group="out-ladder-time" data-required role="group" aria-label="철거 장소 사다리차 사용 시간">
+              <button type="button" class="chip" data-val="1H" aria-pressed="false">1H</button>
+              <button type="button" class="chip" data-val="1.5H" aria-pressed="false">1.5H</button>
+              <button type="button" class="chip" data-val="2H" aria-pressed="false">2H</button>
+              <button type="button" class="chip" data-val="반나절" aria-pressed="false">반나절</button>
+            </div>
+          </div>
+          <div class="field" data-show-when="out-lift:sky" hidden>
+            <span class="field__t">스카이차 사용 시간</span>
+            <div class="chips" data-group="out-sky-time" data-required role="group" aria-label="철거 장소 스카이차 사용 시간">
+              <button type="button" class="chip" data-val="1H" aria-pressed="false">1H</button>
+              <button type="button" class="chip" data-val="1.5H" aria-pressed="false">1.5H</button>
+              <button type="button" class="chip" data-val="2H" aria-pressed="false">2H</button>
+              <button type="button" class="chip" data-val="반나절" aria-pressed="false">반나절</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 class="block__h"><span class="n">3</span>설치 장소</h2>
+        <div class="fields">
+          <div class="field" data-group="in-type" data-required>
+            <span class="field__t">주거 형태</span>
+            <div class="chips" role="group" aria-label="설치 장소 주거 형태">
+              <button type="button" class="chip" data-val="아파트" aria-pressed="false">아파트</button>
+              <button type="button" class="chip" data-val="빌라/다세대" aria-pressed="false">빌라/다세대</button>
+              <button type="button" class="chip" data-val="단독주택" aria-pressed="false">단독주택</button>
+              <button type="button" class="chip" data-val="상가/사무실" aria-pressed="false">상가/사무실</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field__t">층수</span>
+            <div class="fieldline"><input class="input input--num" type="number" inputmode="numeric" min="1" max="80" data-in-floor value="1" placeholder="1"><span class="unit">층</span></div>
+          </div>
+          <div class="field" data-group="in-elev" data-required>
+            <span class="field__t">엘리베이터</span>
+            <div class="chips" role="group" aria-label="설치 장소 엘리베이터">
+              <button type="button" class="chip" data-val="있음" aria-pressed="false">있음</button>
+              <button type="button" class="chip" data-val="없음" aria-pressed="true">없음</button>
+            </div>
+          </div>
+          <div class="field" data-group="in-pipe" data-required>
+            <span class="field__t">배관</span>
+            <div class="chips" role="group" aria-label="설치 장소 배관">
+              <button type="button" class="chip" data-val="일반 노출" aria-pressed="true">일반 노출</button>
+              <button type="button" class="chip" data-val="매립 배관" aria-pressed="false">매립 배관</button>
+            </div>
+          </div>
+          <div class="field" data-group="in-lift" data-required>
+            <span class="field__t">사다리차 · 스카이차</span>
+            <div class="chips" role="group" aria-label="설치 장소 사다리차·스카이차">
+              <button type="button" class="chip" data-val="none" aria-pressed="true">필요 없음</button>
+              <button type="button" class="chip" data-val="ladder" aria-pressed="false">사다리차</button>
+              <button type="button" class="chip" data-val="sky" aria-pressed="false">스카이차</button>
+            </div>
+          </div>
+          <div class="field" data-show-when="in-lift:ladder" hidden>
+            <span class="field__t">사다리차 사용 시간</span>
+            <div class="chips" data-group="in-ladder-time" data-required role="group" aria-label="설치 장소 사다리차 사용 시간">
+              <button type="button" class="chip" data-val="1H" aria-pressed="false">1H</button>
+              <button type="button" class="chip" data-val="1.5H" aria-pressed="false">1.5H</button>
+              <button type="button" class="chip" data-val="2H" aria-pressed="false">2H</button>
+              <button type="button" class="chip" data-val="반나절" aria-pressed="false">반나절</button>
+            </div>
+          </div>
+          <div class="field" data-show-when="in-lift:sky" hidden>
+            <span class="field__t">스카이차 사용 시간</span>
+            <div class="chips" data-group="in-sky-time" data-required role="group" aria-label="설치 장소 스카이차 사용 시간">
+              <button type="button" class="chip" data-val="1H" aria-pressed="false">1H</button>
+              <button type="button" class="chip" data-val="1.5H" aria-pressed="false">1.5H</button>
+              <button type="button" class="chip" data-val="2H" aria-pressed="false">2H</button>
+              <button type="button" class="chip" data-val="반나절" aria-pressed="false">반나절</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="est" aria-live="polite">
+        <span class="est__cap">예상 이전 설치비</span>
+        <div class="est__row"><span>기본 설치비</span><strong id="baseEst">0원</strong></div>
+        <div class="est__row"><span>추가 설치비 (계산기)</span><strong id="extraEst">0원</strong></div>
+        <div class="est__total"><span>합계</span><strong id="grandEst">0원</strong></div>
+        <p class="est__note" id="estNote"></p>
+      </div>
+
+      <p class="note note--warn mt-14">※ 선택하지 않으신 항목이나 현장 여건에 따라 현장에서 추가 비용이 발생할 수 있습니다.</p>
+      <p class="note">※ 고소작업 시 18m 이상(약 6층 이상)은 별도 견적 필요합니다.</p>
+
+      <div class="actions actions--single">
+        <button type="button" class="btn btn--line btn--lg" data-calc-open>
+          🧮 이전 추가 설치비 계산기 열기
+        </button>
+      </div>
+      <p class="note mt-10">상단의 <strong>상담 신청하기</strong>를 누르시면 지금 고르신 내용이 그대로 담겨 접수됩니다.</p>
+
+      <div class="notice notice--qual mt-24">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 4.5 4.5 10.5-11"/></svg>
+        <span>가정용에어컨 설치 관리사 · 시스템에어컨 설치 자격 보유 기술진이 직접 안전하게 시공합니다.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <strong>제주 JK 냉난방</strong>
+    <p>사업자등록번호 425-05-03477</p>
+    <p class="ft__line">
+      <a href="tel:01052340525">010-5234-0525</a>
+      <a href="mailto:jpylin@naver.com">jpylin@naver.com</a>
+    </p>
+    <p class="ft__copy">© <span data-year>2026</span> 제주 JK 냉난방. 표기 단가는 현장 상황에 따라 조정될 수 있습니다.</p>
+  </div>
+</footer>
+
+<div class="calc" data-calc="move" role="dialog" aria-modal="true" aria-labelledby="calcTitle" hidden></div>
+
+<script src="script.js"></script>
+<script src="calculator.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var BASE = {
+    '벽걸이': [120000, 160000],
+    '스탠드': [160000, 200000],
+    '2in1 멀티': [250000, 300000]
+  };
+
+  function won(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+
+  function rows() {
+    return Array.prototype.slice.call(document.querySelectorAll('.devrow[data-kind]'));
+  }
+
+  function qtyOf(row) {
+    return parseInt((row.querySelector('[data-qty]') || {}).value, 10) || 0;
+  }
+
+  function baseRange() {
+    var min = 0, max = 0, extras = [];
+    rows().forEach(function (row) {
+      var qty = qtyOf(row);
+      if (!qty) return;
+      var kind = row.getAttribute('data-kind');
+      var b = BASE[kind];
+      if (!b) { extras.push(kind); return; }
+      min += b[0] * qty;
+      max += b[1] * qty;
+    });
+    return { min: min, max: max, extras: extras };
+  }
+
+  function money(min, max) {
+    if (!min && !max) return '0원';
+    if (min === max) return won(min) + '원';
+    return won(min) + '원~' + won(max) + '원';
+  }
+
+  function calcExtra() {
+    var t = Number(window.JK_CALC_TOTAL || 0);
+    return t > 0 ? t : 0;
+  }
+
+  function renderEst() {
+    var r = baseRange();
+    var extra = calcExtra();
+    var baseMin = r.min, baseMax = r.max;
+
+    var baseEl = document.getElementById('baseEst');
+    var extraEl = document.getElementById('extraEst');
+    var grandEl = document.getElementById('grandEst');
+    var noteEl = document.getElementById('estNote');
+    if (!baseEl) return;
+
+    baseEl.textContent = money(baseMin, baseMax);
+    extraEl.textContent = extra ? won(extra) + '원' : '0원';
+
+    var gMin = baseMin + extra;
+    var gMax = baseMax + extra;
+    grandEl.textContent = money(gMin, gMax);
+
+    var notes = [];
+    if (r.extras.length) {
+      notes.push('중대형 스탠드·시스템은 현장 별도 견적입니다.');
+    }
+    if (!baseMin && !extra) {
+      notes.push('기기 수량을 고르시면 예상 금액이 계산됩니다.');
+    } else {
+      notes.push('기본 설치비는 철거·운반·재설치를 포함합니다.');
+    }
+    notes.push('배관·부자재와 고소장비는 별도입니다.');    noteEl.textContent = notes.join(' ');
+  }
+
+  /* ------------------------------------------------ 사진 첨부 미리보기 */
+  document.addEventListener('change', function (e) {
+    var input = e.target;
+    if (!input || !input.matches || !input.matches('input[data-photo]')) return;
+    var box = input.closest('.filebox');
+    var thumbs = box && box.querySelector('[data-thumbs]');
+    if (!thumbs) return;
+    thumbs.innerHTML = '';
+    Array.prototype.slice.call(input.files || []).slice(0, 6).forEach(function (file) {
+      if (!/^image\//.test(file.type)) return;
+      var fig = document.createElement('figure');
+      var img = document.createElement('img');
+      img.alt = file.name;
+      img.src = URL.createObjectURL(file);
+      var cap = document.createElement('figcaption');
+      cap.textContent = file.name;
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      thumbs.appendChild(fig);
+    });
+  });
+
+  /* 계산기 합계가 바뀌면 다시 계산 */
+  document.addEventListener('jk:calcchange', renderEst);
+  document.addEventListener('input', renderEst);
+  document.addEventListener('change', renderEst);
+
+  /* ------------------------------------------------ 상담 팝업 요약 */
+  function groupVal(g) {
+    var group = document.querySelector('[data-group="' + g + '"]');
+    if (!group) return '';
+    var c = group.querySelector('.chip[aria-pressed="true"]');
+    return c ? c.getAttribute('data-val') : '';
+  }
+
+  function val(sel) {
+    var el = document.querySelector(sel);
+    return el ? String(el.value || '').trim() : '';
+  }
+
+  function liftText(prefix) {
+    var lift = groupVal(prefix + '-lift');
+    if (lift === 'ladder') return '사다리차 ' + (groupVal(prefix + '-ladder-time') || '시간 미선택');
+    if (lift === 'sky') return '스카이차 ' + (groupVal(prefix + '-sky-time') || '시간 미선택');
+    return '사다리차·스카이차 없음';
+  }
+
+  function place(prefix, name) {
+    var type = groupVal(prefix + '-type');
+    var floor = val('[data-' + prefix + '-floor]');
+    var elev = groupVal(prefix + '-elev');
+    var pipe = groupVal(prefix + '-pipe');
+    var parts = [];
+    if (type) parts.push(type);
+    if (floor) parts.push(floor + '층');
+    if (elev) parts.push('엘리베이터 ' + elev);
+    if (pipe) parts.push(pipe);
+    parts.push(liftText(prefix));
+    return parts.join(' · ') || '현장 확인';
+  }
+
+  function photoCount() {
+    return Array.prototype.slice.call(document.querySelectorAll('input[data-photo]')).reduce(function (n, input) {
+      return n + Array.prototype.slice.call(input.files || []).filter(function (f) { return /^image\//.test(f.type); }).length;
+    }, 0);
+  }
+
+  window.JK_SUMMARY = function () {
+    var devices = [];
+    rows().forEach(function (row) {
+      var qty = qtyOf(row);
+      if (!qty) return;
+      var kind = row.getAttribute('data-kind');
+      var py = (row.querySelector('[data-py]') || {}).value || '';
+      var model = row.querySelector('[data-model]');
+      var pipe = row.querySelector('[data-pipe]');
+      var photos = Array.prototype.slice.call(row.querySelectorAll('input[data-photo]'))
+        .reduce(function (n, i) { return n + (i.files ? i.files.length : 0); }, 0);
+      var d = [];
+      if (String(py).trim()) d.push(String(py).trim() + '평');
+      d.push(model && String(model.value).trim() ? '모델 ' + String(model.value).trim() : '모델명 모름');
+      d.push(pipe && String(pipe.value).trim() ? '배관 약 ' + String(pipe.value).trim() + 'm' : '배관 길이 모름');
+      if (photos) d.push('사진 ' + photos + '장');
+      devices.push(kind + ' ' + qty + '대 (' + d.join(' · ') + ')');
+    });
+
+    if (!devices.length) {
+      return { error: '기기를 1대 이상 선택해 주세요.', page: '2. 이전 설치', rows: [] };
+    }
+
+    var r = baseRange();
+    var extra = calcExtra();
+    var rowsOut = [
+      { k: '기기', v: devices.join(', ') },
+      { k: '철거 장소', v: place('out') },
+      { k: '설치 장소', v: place('in') },
+      { k: '기본 설치비', v: money(r.min, r.max) + (r.extras.length ? ' (중대형·시스템 별도)' : '') }
+    ];
+    var total = money(r.min + extra, r.max + extra);
+    return { page: '2. 이전 설치', rows: rowsOut, total: total };
+  };
+
+  renderEst();
+})();
+</script>
+</body>
+</html>
