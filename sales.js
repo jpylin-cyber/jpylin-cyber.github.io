@@ -227,7 +227,6 @@
     'lg|SW09FS1EES': { mat: 1553400, fee: FEE.wallSmall, pipe: '6/12 5m' },
     'lg|SQ10GJ1WAS': { mat: 805100, fee: FEE.wallSmall, pipe: '6/9 5m' },
     'lg|SW11GK1WAS': { mat: 1231200, fee: FEE.wallLarge, pipe: '6/12 5m' },
-    'lg|SQ11GK1WES': { mat: 1070800, fee: FEE.wallLarge, pipe: '6/12 5m' },
     /* LG 휘센 · 스탠드 */
     'lg|FQ18GU2EA1': { mat: 2004200, fee: FEE.stand, pipe: '6/12 8m' },
     'lg|FQ18GU1EA1': { mat: 1875200, fee: FEE.stand, pipe: '6/12 8m' },
