@@ -844,6 +844,55 @@ body.modal-open { overflow: hidden; }
 .gal--top .shot { border-radius: 12px; }
 .cleaning-flow { padding-top: 18px; }
 
+/* ---------------------------------------------------------------- proof (보유 자격 · 시공 사례) */
+.proof { padding: clamp(34px, 6vw, 60px) 0 clamp(10px, 2vw, 18px); }
+.proof__hd { margin-bottom: clamp(16px, 3vw, 24px); }
+.proof__eyebrow {
+  display: inline-block; padding: 6px 13px; border-radius: 999px;
+  background: var(--paper-2); color: var(--navy);
+  font-size: .86rem; font-weight: 800; letter-spacing: .03em;
+}
+.proof__title { margin-top: 12px; font-size: clamp(1.42rem, 3.9vw, 2.1rem); line-height: 1.4; letter-spacing: -.03em; word-break: keep-all; }
+.proof__hl {
+  background: linear-gradient(transparent 68%, rgba(214, 25, 74, .18) 68%);
+  color: var(--navy);
+}
+.proof__lead { margin-top: 8px; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.proof__sub {
+  display: flex; align-items: center; gap: 9px;
+  margin: clamp(22px, 3.4vw, 32px) 0 12px;
+  font-size: 1.18rem; letter-spacing: -.02em;
+}
+.proof__sub::before { content: ""; flex: none; width: 5px; height: 1.05em; border-radius: 3px; background: var(--red); }
+.proof__sub--cases { margin-top: clamp(28px, 4.4vw, 42px); }
+
+.creds { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .creds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (min-width: 1000px) { .creds { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+.cred {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 15px; min-height: 76px;
+  background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.cred__ico {
+  flex: none; display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 13px;
+  background: linear-gradient(150deg, var(--navy) 0%, var(--navy-700) 100%);
+  color: #fff; box-shadow: 0 6px 14px rgba(32, 62, 112, .2);
+}
+.cred__ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cred__txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cred__txt strong { font-size: .98rem; line-height: 1.4; color: var(--navy-900); letter-spacing: -.01em; }
+.cred__txt small { font-size: .82rem; color: var(--muted); line-height: 1.45; }
+
+.gal--cases .shot { border-radius: 16px; }
+.gal--cases .shot figcaption { padding: 10px 12px 12px; }
+.gal--cases .shot figcaption strong { font-size: .92rem; line-height: 1.35; }
+.gal--cases .shot figcaption span { font-size: .8rem; line-height: 1.45; }
+.gal--cases .shot__btn { background: var(--paper); }
+.proof__note { margin-top: 12px; font-size: .85rem; line-height: 1.55; color: var(--muted); }
+
 /* ---------------------------------------------------------------- utilities */
 .mt-0 { margin-top: 0; }
 .mt-10 { margin-top: 10px; }
