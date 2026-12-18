@@ -852,7 +852,7 @@ body.modal-open { overflow: hidden; }
   background: var(--paper-2); color: var(--navy);
   font-size: .86rem; font-weight: 800; letter-spacing: .03em;
 }
-.proof__title { margin-top: 12px; font-size: clamp(1.42rem, 3.9vw, 2.1rem); line-height: 1.4; letter-spacing: -.03em; word-break: keep-all; }
+.proof__title { margin-top: 12px; font-size: clamp(1.34rem, 3.7vw, 1.98rem); line-height: 1.42; letter-spacing: -.03em; word-break: keep-all; }
 .proof__hl {
   background: linear-gradient(transparent 68%, rgba(214, 25, 74, .18) 68%);
   color: var(--navy);
